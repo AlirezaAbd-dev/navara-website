@@ -320,6 +320,179 @@ body {
   background: var(--surface-subtle-hover);
   border-color: var(--glass-border-strong);
 }
+
+/* Official Cafe Bazaar icon rendered as adaptive currentColor mask */
+.bazaar-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.15em;
+  height: 1.15em;
+  background-color: currentColor;
+  -webkit-mask-image: url("../branding/cafebazaar-icon.svg");
+  mask-image: url("../branding/cafebazaar-icon.svg");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* Subtle acoustic grid backdrop over aurora stage */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 15%, #000 20%, transparent 78%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 15%, #000 20%, transparent 78%);
+}
+
+:root[data-theme="light"] .hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+
+/* Supported audio format pills */
+.format-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: var(--surface-subtle);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.format-pill:hover {
+  border-color: var(--glass-border-strong);
+  color: var(--accent-primary);
+  background: var(--accent-container);
+}
+
+/* Native accessible FAQ accordion (<details>/<summary>) */
+.faq-item {
+  border-radius: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--glass-border);
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.faq-item[open] {
+  border-color: var(--glass-border-strong);
+  box-shadow: 0 12px 30px -18px var(--glow-primary);
+}
+
+.faq-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  color: var(--text-primary);
+  border-radius: 20px;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-chevron {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  color: var(--accent-primary);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-chevron {
+    transition: none;
+  }
+}
+
+/* Floating Back-to-Top button */
+.back-to-top {
+  position: fixed;
+  inset-block-end: 1.25rem;
+  inset-inline-end: 1.25rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border-strong);
+  color: var(--accent-primary);
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.55), 0 0 24px -8px var(--glow-primary);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  cursor: pointer;
+  transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.2s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--accent-container);
+}
+
+/* Floating toast pill for copy feedback */
+.toast-pill {
+  position: fixed;
+  inset-block-end: 1.25rem;
+  inset-inline-start: 50%;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 60;
+  padding: 0.65rem 1.2rem;
+  border-radius: 9999px;
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border-strong);
+  color: var(--accent-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.5), 0 0 24px -10px var(--glow-primary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+:root[dir="rtl"] .toast-pill {
+  transform: translateX(50%) translateY(16px);
+}
+
+.toast-pill.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+:root[dir="rtl"] .toast-pill.is-visible {
+  transform: translateX(50%) translateY(0);
+}
 }
 
 /* Theme toggle icon visibility without layout shift */

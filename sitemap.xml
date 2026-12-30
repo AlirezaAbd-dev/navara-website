@@ -3,6 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://navara.alireza-abedi.ir/</loc>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="fa" href="https://navara.alireza-abedi.ir/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://navara.alireza-abedi.ir/en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://navara.alireza-abedi.ir/" />
@@ -10,6 +11,7 @@
   </url>
   <url>
     <loc>https://navara.alireza-abedi.ir/en</loc>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="fa" href="https://navara.alireza-abedi.ir/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://navara.alireza-abedi.ir/en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://navara.alireza-abedi.ir/" />

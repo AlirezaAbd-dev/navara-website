@@ -511,9 +511,10 @@
     sections.forEach((sec) => spyObserver.observe(sec));
   }
 
-  /* ---------- 5. Copy Support Email ---------- */
+  /* ---------- 5. Copy Support Email (with toast feedback) ---------- */
   const copyBtn = document.getElementById('copy-email-btn');
   const copyStatus = document.getElementById('copy-email-status');
+  let toastTimer;
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
       const email = copyBtn.dataset.email || 'alireza.abedi9310@gmail.com';
@@ -529,10 +530,26 @@
       }
       if (copyStatus) {
         copyStatus.textContent = isFa ? 'ایمیل پشتیبانی کپی شد.' : 'Support email copied.';
-        setTimeout(() => {
+        copyStatus.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          copyStatus.classList.remove('is-visible');
           copyStatus.textContent = '';
-        }, 3000);
+        }, 2800);
       }
+    });
+  }
+
+  /* ---------- 6. Floating Back-to-Top Button ---------- */
+  const backToTopBtn = document.getElementById('back-to-top');
+  if (backToTopBtn) {
+    const toggleBackToTop = () => {
+      backToTopBtn.classList.toggle('is-visible', window.scrollY > 480);
+    };
+    toggleBackToTop();
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
     });
   }
 })();

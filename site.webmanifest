@@ -1,0 +1,22 @@
+{
+  "name": "Navara — نوارا",
+  "short_name": "Navara",
+  "description": "Studio-grade offline-first Android music player with 32-bit Float DSP, 10-band EQ + AutoEQ, live FFT visualizer, and synced lyrics.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0D11",
+  "theme_color": "#0B0D11",
+  "icons": [
+    {
+      "src": "assets/branding/app_icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/branding/navara_logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

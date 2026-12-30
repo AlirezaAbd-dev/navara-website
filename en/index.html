@@ -18,6 +18,13 @@
 
   <title>Navara | Studio-Grade Offline Android Music Player</title>
   <meta name="description" content="Navara is an offline-first Android music player featuring a 32-bit Float DSP engine, 10-band EQ with AutoEQ, live FFT visualizer, synced LRCLIB lyrics, and zero tracking.">
+  <meta name="keywords" content="Navara, Android music player, audiophile player, 32-bit float DSP, 10-band equalizer, AutoEQ, FLAC player, Hi-Res audio, synced lyrics, LRCLIB, offline music player, Cafe Bazaar">
+  <meta name="author" content="Alireza Abedi">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" href="../assets/fonts/Vazirmatn-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../assets/fonts/Vazirmatn-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
 
   <link rel="canonical" href="https://navara.alireza-abedi.ir/en">
   <link rel="alternate" hreflang="fa" href="https://navara.alireza-abedi.ir/">
@@ -32,12 +39,103 @@
   <meta property="og:description" content="32-bit Float DSP, 10-band EQ + AutoEQ, real-time FFT visualizer, synced lyrics, and 100% private offline playback.">
   <meta property="og:url" content="https://navara.alireza-abedi.ir/en">
   <meta property="og:image" content="https://navara.alireza-abedi.ir/assets/branding/app_icon.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
   <meta property="og:image:alt" content="Navara music player official app icon">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Navara | Studio-Grade Android Music Player">
   <meta name="twitter:description" content="Audiophile 32-bit DSP, emerald glassmorphism UI, and zero-telemetry privacy.">
   <meta name="twitter:image" content="https://navara.alireza-abedi.ir/assets/branding/app_icon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Navara",
+    "alternateName": "نوارا",
+    "operatingSystem": "Android 7.0+",
+    "applicationCategory": "MultimediaApplication",
+    "softwareVersion": "1.6.0",
+    "inLanguage": ["en", "fa"],
+    "url": "https://navara.alireza-abedi.ir/en",
+    "downloadUrl": "https://cafebazaar.ir/app/com.navara.player",
+    "installUrl": "https://cafebazaar.ir/app/com.navara.player",
+    "image": "https://navara.alireza-abedi.ir/assets/branding/app_icon.png",
+    "description": "Offline-first Android music player featuring a 32-bit Float DSP engine, 10-band EQ with AutoEQ, real-time FFT visualizer, synced LRCLIB lyrics, and zero data collection.",
+    "author": {
+      "@type": "Person",
+      "name": "Alireza Abedi",
+      "email": "mailto:alireza.abedi9310@gmail.com",
+      "url": "https://navara.alireza-abedi.ir/en"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "IRR"
+    },
+    "featureList": [
+      "32-bit Float DSP Engine",
+      "10-Band Parametric & Graphic Equalizer + AutoEQ",
+      "Real-Time FFT Spectrum Visualizer",
+      "Synced Lyrics (LRC / LRCLIB)",
+      "Smart Folders & SQLite WAL Library",
+      "ReplayGain 2.0, Gapless Playback & Crossfade",
+      "WebDAV, UPnP/DLNA Cast & Web Radio",
+      "Android Auto & Bedside Standby Mode",
+      "Native Persian & RTL Support"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Navara free and ad-free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Navara is completely free, ad-free, and requires no account. All core local playback features work 100% offline."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does Navara request the RECORD_AUDIO permission?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is never requested at startup and is prompted only on-demand when you enable the optional live audio visualizer. Android's Visualizer API requires it to read the audio session output for real-time FFT frequency bars. Navara never records microphone speech and never stores or transmits audio."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which audio formats does Navara support?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Navara supports lossless and standard formats including FLAC, WAV, ALAC, MP3, AAC, OGG, and OPUS, along with M3U playlists and synced LRC lyric files."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do synced lyrics work offline?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Local .lrc lyric files render completely offline with karaoke-style line highlighting. Optional online lookup via LRCLIB is available only when you choose to fetch lyrics."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How should I install and update Navara safely?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The official and verified distribution channel for installing and updating Navara is Cafe Bazaar."
+        }
+      }
+    ]
+  }
+  </script>
 
   <link rel="icon" type="image/png" href="../assets/branding/app_icon.png">
   <link rel="icon" type="image/svg+xml" href="../assets/branding/navara_logo.svg">
@@ -54,6 +152,7 @@
     <div class="aurora-orb aurora-orb-1"></div>
     <div class="aurora-orb aurora-orb-2"></div>
     <div class="aurora-orb aurora-orb-3"></div>
+    <div class="hero-grid absolute inset-0"></div>
   </div>
 
   <!-- Floating Glass Header -->
@@ -68,6 +167,7 @@
         <a href="#audio-engine" class="nav-link no-underline">Audio Engine</a>
         <a href="#features" class="nav-link no-underline">Features</a>
         <a href="#privacy" class="nav-link no-underline">Privacy</a>
+        <a href="#faq" class="nav-link no-underline">FAQ</a>
         <a href="#support" class="nav-link no-underline">Support</a>
       </nav>
 
@@ -89,7 +189,8 @@
 
         <!-- Cafe Bazaar listing URL placeholder: replace package path once live on Cafe Bazaar -->
         <a href="https://cafebazaar.ir/app/com.navara.player" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex btn-primary !min-h-[38px] !px-4 !py-1.5 text-xs sm:text-sm">
-          Cafe Bazaar
+          <span class="bazaar-icon" aria-hidden="true"></span>
+          <span>Cafe Bazaar</span>
         </a>
 
         <button id="mobile-menu-btn" type="button" class="md:hidden icon-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
@@ -106,9 +207,11 @@
         <a href="#audio-engine" class="nav-link no-underline">Audio Engine &amp; DSP</a>
         <a href="#features" class="nav-link no-underline">Features</a>
         <a href="#privacy" class="nav-link no-underline">Privacy Policy</a>
+        <a href="#faq" class="nav-link no-underline">FAQ</a>
         <a href="#support" class="nav-link no-underline">Contact &amp; Support</a>
         <a href="https://cafebazaar.ir/app/com.navara.player" target="_blank" rel="noopener noreferrer" class="btn-primary mt-2 text-sm">
-          Download on Cafe Bazaar
+          <span class="bazaar-icon" aria-hidden="true"></span>
+          <span>Download on Cafe Bazaar</span>
         </a>
       </nav>
     </div>
@@ -137,10 +240,7 @@
           <div class="flex flex-wrap items-center gap-3.5 pt-1">
             <!-- Cafe Bazaar Download CTA (placeholder URL ready for live Cafe Bazaar listing) -->
             <a href="https://cafebazaar.ir/app/com.navara.player" target="_blank" rel="noopener noreferrer" class="btn-primary text-sm sm:text-base">
-              <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3v12m0 0-4-4m4 4 4-4"/>
-                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
-              </svg>
+              <span class="bazaar-icon !w-5 !h-5" aria-hidden="true"></span>
               <span>Download on Cafe Bazaar</span>
             </a>
 
@@ -218,6 +318,9 @@
                 <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:72%"></div></div>
                 <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:66%"></div></div>
               </div>
+              <div class="grid grid-cols-10 gap-1.5 sm:gap-2 text-center text-[9px] sm:text-[10px] text-[var(--text-muted)] tabular-nums" aria-hidden="true">
+                <span>31</span><span>62</span><span>125</span><span>250</span><span>500</span><span>1k</span><span>2k</span><span>4k</span><span>8k</span><span>16k</span>
+              </div>
             </div>
 
             <!-- Synced Lyrics Strip -->
@@ -280,21 +383,38 @@
             </p>
           </div>
 
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="surface-well p-4 space-y-1.5">
-              <p class="text-2xl font-extrabold text-[var(--accent-primary)]">32-bit</p>
-              <h3 class="font-bold text-sm">Float DSP Engine</h3>
-              <p class="text-xs text-[var(--text-secondary)]">Headroom-safe processing across preamp, parametric bands, bass boost, and reverb.</p>
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="surface-well p-4 space-y-1.5">
+                <p class="text-2xl font-extrabold text-[var(--accent-primary)]">32-bit</p>
+                <h3 class="font-bold text-sm">Float DSP Engine</h3>
+                <p class="text-xs text-[var(--text-secondary)]">Headroom-safe processing across preamp, parametric bands, bass boost, and reverb.</p>
+              </div>
+              <div class="surface-well p-4 space-y-1.5">
+                <p class="text-2xl font-extrabold text-[var(--accent-primary)]">AutoEQ</p>
+                <h3 class="font-bold text-sm">Headphone Calibration</h3>
+                <p class="text-xs text-[var(--text-secondary)]">Built-in target curves to compensate frequency dips and peaks for your headphones.</p>
+              </div>
+              <div class="surface-well p-4 space-y-1.5">
+                <p class="text-2xl font-extrabold text-[var(--accent-primary)]">Gapless</p>
+                <h3 class="font-bold text-sm">Zero-Gap &amp; Crossfade</h3>
+                <p class="text-xs text-[var(--text-secondary)]">Seamless transitions for live albums and DJ mixes, plus configurable smooth crossfades.</p>
+              </div>
             </div>
-            <div class="surface-well p-4 space-y-1.5">
-              <p class="text-2xl font-extrabold text-[var(--accent-primary)]">AutoEQ</p>
-              <h3 class="font-bold text-sm">Headphone Calibration</h3>
-              <p class="text-xs text-[var(--text-secondary)]">Built-in target curves to compensate frequency dips and peaks for your headphones.</p>
-            </div>
-            <div class="surface-well p-4 space-y-1.5">
-              <p class="text-2xl font-extrabold text-[var(--accent-primary)]">Gapless</p>
-              <h3 class="font-bold text-sm">Zero-Gap &amp; Crossfade</h3>
-              <p class="text-xs text-[var(--text-secondary)]">Seamless transitions for live albums and DJ mixes, plus configurable smooth crossfades.</p>
+
+            <div class="surface-well px-4 py-3.5 flex flex-wrap items-center justify-between gap-2.5">
+              <span class="text-xs font-semibold text-[var(--text-secondary)]">Supported audio &amp; playlist formats:</span>
+              <div class="flex flex-wrap gap-1.5" aria-label="Supported formats">
+                <span class="format-pill">FLAC</span>
+                <span class="format-pill">WAV</span>
+                <span class="format-pill">ALAC</span>
+                <span class="format-pill">MP3</span>
+                <span class="format-pill">AAC</span>
+                <span class="format-pill">OGG</span>
+                <span class="format-pill">OPUS</span>
+                <span class="format-pill">M3U</span>
+                <span class="format-pill">LRC</span>
+              </div>
             </div>
           </div>
         </div>
@@ -399,7 +519,10 @@
       <div class="glass-card p-6 sm:p-10 space-y-8" data-reveal>
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--glass-border)] pb-6">
           <div class="space-y-2 max-w-2xl">
-            <span class="inline-block px-3 py-1 rounded-full chip-emerald text-xs font-bold">Cafe Bazaar Compliant Privacy Commitment</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full chip-emerald text-xs font-bold">
+              <span class="bazaar-icon" aria-hidden="true"></span>
+              <span>Cafe Bazaar Compliant Privacy Commitment</span>
+            </span>
             <h2 class="text-2xl sm:text-3xl font-extrabold">Privacy Policy</h2>
             <p class="text-sm sm:text-base text-[var(--text-secondary)]">
               Your music library belongs strictly on your device. Navara is offline-first, requires no account, and never tracks your listening habits.
@@ -452,6 +575,72 @@
       </div>
     </section>
 
+    <!-- FAQ Section (SEO + UX) -->
+    <section id="faq" class="mx-auto max-w-6xl px-4 sm:px-6 pb-16 sm:pb-20">
+      <div class="glass-card p-6 sm:p-10 space-y-6" data-reveal>
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full chip-emerald text-xs font-bold">FAQ</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="space-y-3">
+          <details class="faq-item" open>
+            <summary class="faq-summary">
+              <span>Is Navara free and ad-free?</span>
+              <svg class="faq-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="px-5 pb-5 text-sm text-[var(--text-secondary)] leading-relaxed">
+              Yes. Navara is completely free, ad-free, and requires no account. All core local playback features work 100% offline.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Why does Navara request the <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--accent-container)] text-[var(--accent-primary)]">RECORD_AUDIO</code> permission?</span>
+              <svg class="faq-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="px-5 pb-5 text-sm text-[var(--text-secondary)] leading-relaxed">
+              It is never requested at startup and is prompted only on-demand when you enable the optional live audio visualizer. Android's <code class="font-mono text-xs">Visualizer</code> API requires it to read the audio session output for real-time FFT frequency bars. Navara never records microphone speech and never stores or transmits audio.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Which audio formats does Navara support?</span>
+              <svg class="faq-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="px-5 pb-5 text-sm text-[var(--text-secondary)] leading-relaxed">
+              Navara supports lossless and standard formats including FLAC, WAV, ALAC, MP3, AAC, OGG, and OPUS, along with M3U playlists and synced LRC lyric files.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Do synced lyrics work offline?</span>
+              <svg class="faq-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="px-5 pb-5 text-sm text-[var(--text-secondary)] leading-relaxed">
+              Yes. Local <code class="font-mono text-xs">.lrc</code> lyric files render completely offline with karaoke-style line highlighting. Optional online lookup via LRCLIB is available only when you choose to fetch lyrics.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>How should I install and update Navara safely?</span>
+              <svg class="faq-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p class="px-5 pb-5 text-sm text-[var(--text-secondary)] leading-relaxed">
+              The official and verified distribution channel for installing and updating Navara is
+              <a href="https://cafebazaar.ir/app/com.navara.player" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-[var(--accent-primary)] hover:underline">
+                <span class="bazaar-icon" aria-hidden="true"></span>
+                <span>Cafe Bazaar</span>
+              </a>.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact & Support Section -->
     <section id="support" class="mx-auto max-w-6xl px-4 sm:px-6 pb-20">
       <div class="glass-card p-6 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6" data-reveal>
@@ -463,8 +652,13 @@
           </p>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
-          <a href="mailto:alireza.abedi9310@gmail.com?subject=Navara%20Player%20Support" class="btn-primary text-sm">
+        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 w-full lg:w-auto">
+          <a href="https://cafebazaar.ir/app/com.navara.player" target="_blank" rel="noopener noreferrer" class="btn-primary text-sm">
+            <span class="bazaar-icon" aria-hidden="true"></span>
+            <span>Download on Cafe Bazaar</span>
+          </a>
+
+          <a href="mailto:alireza.abedi9310@gmail.com?subject=Navara%20Player%20Support" class="btn-glass text-sm">
             <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             <span>alireza.abedi9310@gmail.com</span>
           </a>
@@ -474,9 +668,14 @@
           </button>
         </div>
       </div>
-      <p id="copy-email-status" aria-live="polite" class="mt-2 text-xs font-semibold text-[var(--accent-primary)] text-end min-h-[1.25rem]"></p>
     </section>
   </main>
+
+  <div id="copy-email-status" aria-live="polite" class="toast-pill" role="status"></div>
+
+  <button id="back-to-top" type="button" class="back-to-top" aria-label="Back to top">
+    <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
 
   <!-- Clean Footer -->
   <footer class="relative z-10 border-t border-[var(--glass-border)] bg-[var(--bg-surface)]/80 backdrop-blur-md">
@@ -489,7 +688,12 @@
       <div class="flex flex-wrap items-center gap-5 text-xs sm:text-sm">
         <a href="#features" class="hover:text-[var(--accent-primary)] no-underline">Features</a>
         <a href="#privacy" class="hover:text-[var(--accent-primary)] no-underline">Privacy</a>
+        <a href="#faq" class="hover:text-[var(--accent-primary)] no-underline">FAQ</a>
         <a href="#support" class="hover:text-[var(--accent-primary)] no-underline">Support</a>
+        <a href="https://cafebazaar.ir/app/com.navara.player" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[var(--accent-primary)] no-underline">
+          <span class="bazaar-icon" aria-hidden="true"></span>
+          <span>Cafe Bazaar</span>
+        </a>
         <a href="../" hreflang="fa" lang="fa" class="font-semibold text-[var(--accent-primary)] hover:underline no-underline">فارسی</a>
       </div>
     </div>
