@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('navara-theme');
+      const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="color-scheme"]').content = theme;
+    } catch (_) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+  <meta name="theme-color" content="#0B0D11">
+
+  <title>نوارا (Navara) | پخش‌کننده موسیقی اندروید با موتور صوتی ۳۲ بیت و حریم خصوصی کامل</title>
+  <meta name="description" content="نوارا پخش‌کننده موسیقی مدرن و آفلاین برای اندروید با موتور DSP ۳۲ بیتی، اکولایزر ۱۰ بانده و AutoEQ، ویژوالایزر زنده FFT، متن هماهنگ LRCLIB و پشتیبانی کامل فارسی.">
+
+  <link rel="canonical" href="https://navara.alireza-abedi.ir/">
+  <link rel="alternate" hreflang="fa" href="https://navara.alireza-abedi.ir/">
+  <link rel="alternate" hreflang="en" href="https://navara.alireza-abedi.ir/en">
+  <link rel="alternate" hreflang="x-default" href="https://navara.alireza-abedi.ir/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="نوارا | Navara">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="نوارا (Navara) | پخش‌کننده موسیقی استودیویی برای اندروید">
+  <meta property="og:description" content="موتور ۳۲ بیت Float DSP، اکولایزر ۱۰ بانده + AutoEQ، ویژوالایزر FFT، متن هماهنگ LRCLIB و ۱۰۰٪ آفلاین بدون ردیابی.">
+  <meta property="og:url" content="https://navara.alireza-abedi.ir/">
+  <meta property="og:image" content="https://navara.alireza-abedi.ir/assets/branding/app_icon.png">
+  <meta property="og:image:alt" content="آیکون رسمی پخش‌کننده موسیقی نوارا">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="نوارا (Navara) | پخش‌کننده موسیقی اندروید">
+  <meta name="twitter:description" content="کیفیت استودیویی، طراحی شیشه‌ای زمردین و احترام کامل به حریم خصوصی.">
+  <meta name="twitter:image" content="https://navara.alireza-abedi.ir/assets/branding/app_icon.png">
+
+  <link rel="icon" type="image/png" href="assets/branding/app_icon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/branding/navara_logo.svg">
+  <link rel="apple-touch-icon" href="assets/branding/app_icon.png">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body class="antialiased selection:bg-[var(--accent-container)] selection:text-[var(--accent-primary)]">
+  <a href="#main-content" class="skip-link">پرش به محتوای اصلی</a>
+
+  <!-- Ambient Emerald Aurora Layer -->
+  <div class="aurora-stage" aria-hidden="true">
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+    <div class="aurora-orb aurora-orb-3"></div>
+  </div>
+
+  <!-- Floating Glass Header -->
+  <header class="sticky top-3 z-50 mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="glass-nav rounded-full px-3 py-2 sm:px-5 sm:py-2.5 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 text-[var(--text-primary)] no-underline shrink-0">
+        <img src="assets/branding/navara_logo_transparent.png" alt="لوگوی نوارا" width="34" height="34" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-contain">
+        <span class="font-extrabold text-lg tracking-tight">نوارا</span>
+      </a>
+
+      <nav id="primary-nav" aria-label="اصلی" class="hidden md:flex items-center gap-1 text-sm">
+        <a href="#audio-engine" class="nav-link no-underline">موتور صدا</a>
+        <a href="#features" class="nav-link no-underline">امکانات</a>
+        <a href="#privacy" class="nav-link no-underline">حریم خصوصی</a>
+        <a href="#support" class="nav-link no-underline">پشتیبانی</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="en/" hreflang="en" lang="en" class="btn-glass !min-h-[38px] !px-3 !py-1.5 text-xs sm:text-sm no-underline" aria-label="Switch to English version">
+          <span>EN</span>
+        </a>
+
+        <button id="theme-toggle" type="button" class="icon-btn px-2.5 gap-1.5 text-xs sm:text-sm" aria-label="تغییر به حالت روشن">
+          <!-- Sun icon (shown in dark mode to switch to light) -->
+          <svg class="theme-icon-light w-4 h-4 text-[var(--accent-primary)]" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <!-- Moon icon (shown in light mode to switch to dark) -->
+          <svg class="theme-icon-dark w-4 h-4 text-[var(--accent-primary)]" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <span data-theme-label class="hidden sm:inline font-medium">حالت روشن</span>
+        </button>
+
+        <!-- Cafe Bazaar listing URL placeholder: replace package path once live on Cafe Bazaar -->
+        <a href="https://cafebazaar.ir/app/com.navara.player" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex btn-primary !min-h-[38px] !px-4 !py-1.5 text-xs sm:text-sm">
+          دریافت از کافه‌بازار
+        </a>
+
+        <button id="mobile-menu-btn" type="button" class="md:hidden icon-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="باز کردن منوی ناوبری">
+          <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" hidden class="md:hidden mt-2 glass-card p-3">
+      <nav aria-label="منوی موبایل" class="flex flex-col gap-1 text-sm">
+        <a href="#audio-engine" class="nav-link no-underline">موتور صدا و DSP</a>
+        <a href="#features" class="nav-link no-underline">امکانات کلیدی</a>
+        <a href="#privacy" class="nav-link no-underline">سیاست حریم خصوصی</a>
+        <a href="#support" class="nav-link no-underline">پشتیبانی و تماس</a>
+        <a href="https://cafebazaar.ir/app/com.navara.player" target="_blank" rel="noopener noreferrer" class="btn-primary mt-2 text-sm">
+          دریافت از کافه‌بازار
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="relative z-10">
+    <!-- Hero Section -->
+    <section id="top" class="mx-auto max-w-6xl px-4 sm:px-6 pt-10 pb-16 sm:pt-16 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full chip-emerald text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-[var(--accent-primary)]" aria-hidden="true"></span>
+            <span>اندروید ۷.۰+ · نسخه ۱.۶ · کاملاً آفلاین و بدون تبلیغات</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+            <span class="text-emerald-gradient">نوارا</span>؛ پخش‌کننده موسیقی
+            <span class="block mt-1">با دقت استودیویی و طراحی شیشه‌ای</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-xl">
+            پخش‌کننده محلی و حرفه‌ای موسیقی برای اندروید با موتور صوتی ۳۲ بیتی، اکولایزر ۱۰ بانده و کالیبراسیون هدفون <span lang="en">AutoEQ</span>، ویژوالایزر زنده <span lang="en">FFT</span>، متن هماهنگ ترانه و احترام مطلق به حریم خصوصی شما.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <!-- Cafe Bazaar Download CTA (placeholder URL ready for live Cafe Bazaar listing) -->
+            <a href="https://cafebazaar.ir/app/com.navara.player" target="_blank" rel="noopener noreferrer" class="btn-primary text-sm sm:text-base">
+              <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4"/>
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              </svg>
+              <span>دریافت از کافه‌بازار</span>
+            </a>
+
+            <a href="#features" class="btn-glass text-sm sm:text-base">
+              <span>آشنایی با امکانات</span>
+            </a>
+          </div>
+
+          <ul class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-xs text-[var(--text-secondary)]" aria-label="ویژگی‌های شاخص">
+            <li class="surface-well px-3 py-2.5 text-center font-medium">۳۲ بیت <span lang="en">Float DSP</span></li>
+            <li class="surface-well px-3 py-2.5 text-center font-medium">اکولایزر + <span lang="en">AutoEQ</span></li>
+            <li class="surface-well px-3 py-2.5 text-center font-medium">متن هماهنگ <span lang="en">LRC</span></li>
+            <li class="surface-well px-3 py-2.5 text-center font-medium">صفر ردیابی و تبلیغ</li>
+          </ul>
+        </div>
+
+        <!-- Interactive Glassmorphic Player & Visualizer Mockup -->
+        <div class="lg:col-span-6">
+          <div id="hero-player" class="glass-card p-5 sm:p-7 space-y-5">
+            <!-- Top Status Bar -->
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="relative shrink-0">
+                  <div class="vinyl-disc w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center shadow-lg">
+                    <img src="assets/branding/app_icon.png" alt="کاور آلبوم نوارا" width="32" height="32" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover">
+                  </div>
+                </div>
+                <div class="min-w-0">
+                  <p id="player-track-title" class="font-bold text-base sm:text-lg truncate">افق زمردین</p>
+                  <p id="player-track-artist" class="text-xs sm:text-sm text-[var(--text-secondary)] truncate">نوارا آکوستیک · مستر ۲۴ بیت</p>
+                  <span id="player-codec-badge" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-semibold chip-emerald max-w-full truncate" dir="ltr">FLAC 96kHz · 32-bit DSP</span>
+                </div>
+              </div>
+
+              <!-- Visualizer Mode Switch -->
+              <div class="flex items-center gap-1 surface-well p-1 shrink-0" role="group" aria-label="حالت نمایش ویژوالایزر">
+                <button type="button" data-viz-mode="bars" aria-pressed="true" class="chip-emerald px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition">
+                  طیف
+                </button>
+                <button type="button" data-viz-mode="wave" aria-pressed="false" class="px-2.5 py-1 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer transition">
+                  موج
+                </button>
+              </div>
+            </div>
+
+            <!-- Live FFT Canvas -->
+            <div class="surface-well p-3.5 sm:p-4">
+              <div class="flex items-center justify-between text-[11px] text-[var(--text-muted)] mb-2">
+                <span>ویژوالایزر زنده <span lang="en">FFT</span></span>
+                <span dir="ltr">20Hz — 20kHz</span>
+              </div>
+              <canvas id="fft-canvas" class="w-full h-28 sm:h-32 block rounded-xl" aria-label="پیش‌نمایش گرافیکی طیف فرکانس صدا"></canvas>
+            </div>
+
+            <!-- 10-Band EQ Preview + Presets -->
+            <div class="surface-well p-3.5 sm:p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--text-secondary)]">اکولایزر ۱۰ بانده و <span lang="en">AutoEQ</span></span>
+                <div class="flex flex-wrap gap-1.5" role="group" aria-label="پیش‌تنظیم اکولایزر">
+                  <button type="button" data-eq-preset="emerald" aria-pressed="true" class="chip-emerald border border-transparent px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer">زمردین</button>
+                  <button type="button" data-eq-preset="flat" aria-pressed="false" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border border-[var(--glass-border)] text-[var(--text-secondary)] cursor-pointer">خطی</button>
+                  <button type="button" data-eq-preset="bass" aria-pressed="false" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border border-[var(--glass-border)] text-[var(--text-secondary)] cursor-pointer">باس عمیق</button>
+                  <button type="button" data-eq-preset="vocal" aria-pressed="false" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border border-[var(--glass-border)] text-[var(--text-secondary)] cursor-pointer">وکال شفاف</button>
+                </div>
+              </div>
+              <div id="eq-bars-preview" class="grid grid-cols-10 gap-1.5 sm:gap-2 h-14 items-end px-1" aria-hidden="true">
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:70%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:78%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:64%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:55%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:46%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:60%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:70%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:76%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:72%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:66%"></div></div>
+              </div>
+            </div>
+
+            <!-- Synced Lyrics Strip -->
+            <div class="surface-well px-4 py-3 text-center space-y-1">
+              <p id="lyric-prev" class="text-xs text-[var(--text-muted)] truncate">در سکوتِ شب، موجِ صدا جان می‌گیرد</p>
+              <p id="lyric-active" class="text-sm sm:text-base font-bold text-[var(--accent-primary)] truncate">هر نت با دقتِ خالصِ استودیو می‌تپد</p>
+              <p id="lyric-next" class="text-xs text-[var(--text-muted)] truncate">نه ردپایی، نه ردیابی؛ فقط موسیقی ناب</p>
+            </div>
+
+            <!-- Scrubber & Playback Controls -->
+            <div class="space-y-3">
+              <div class="space-y-1.5">
+                <label for="player-scrubber" class="sr-only">نوار زمان پخش</label>
+                <input id="player-scrubber" type="range" min="0" max="248" value="68" class="navara-range" dir="ltr">
+                <div class="flex justify-between text-[11px] font-medium text-[var(--text-muted)] tabular-nums" dir="ltr">
+                  <span id="player-current-time">1:08</span>
+                  <span id="player-duration">4:08</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-center gap-4">
+                <button id="prev-track-btn" type="button" class="icon-btn" aria-label="قطعه قبلی">
+                  <svg class="w-4 h-4 rtl:rotate-180" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
+                  </svg>
+                </button>
+
+                <button id="player-play-btn" type="button" class="btn-primary !min-h-[48px] !w-12 !h-12 !p-0" aria-label="توقف پیش‌نمایش پخش‌کننده">
+                  <svg data-icon-play class="hidden w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  <svg data-icon-pause class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                  </svg>
+                </button>
+
+                <button id="next-track-btn" type="button" class="icon-btn" aria-label="قطعه بعدی">
+                  <svg class="w-4 h-4 rtl:rotate-180" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audio Engine Highlight Strip -->
+    <section id="audio-engine" class="mx-auto max-w-6xl px-4 sm:px-6 py-12">
+      <div class="glass-card p-6 sm:p-10" data-reveal>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full chip-emerald text-xs font-bold">معماری صوتی نوارا</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">
+              صدایی شفاف، دقیق و سازگار با هدفون شما
+            </h2>
+            <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+              موتور صوتی نوارا برای علاقه‌مندان واقعی موسیقی طراحی شده است؛ از پردازش داخلی <span lang="en">32-bit Float</span> و کنترل مستقیم ولوم (<span lang="en">DVC</span>) تا ترازبندی هوشمند بلندی صدا با استاندارد <span lang="en">ReplayGain 2.0</span>.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="surface-well p-4 space-y-1.5">
+              <p class="text-2xl font-extrabold text-[var(--accent-primary)]" dir="ltr">32-bit</p>
+              <h3 class="font-bold text-sm">پردازش شناور DSP</h3>
+              <p class="text-xs text-[var(--text-secondary)]">حداکثر دامنه پویا بدون کلیپینگ در پیش‌تقویت، اکولایزر و افکت‌ها.</p>
+            </div>
+            <div class="surface-well p-4 space-y-1.5">
+              <p class="text-2xl font-extrabold text-[var(--accent-primary)]" dir="ltr">AutoEQ</p>
+              <h3 class="font-bold text-sm">پروفایل‌های هدفون</h3>
+              <p class="text-xs text-[var(--text-secondary)]">کالیبراسیون پاسخ فرکانسی متناسب با مدل هدفون یا ایرباد شما.</p>
+            </div>
+            <div class="surface-well p-4 space-y-1.5">
+              <p class="text-2xl font-extrabold text-[var(--accent-primary)]" dir="ltr">Gapless</p>
+              <h3 class="font-bold text-sm">پخش بدون وقفه و کراس‌فید</h3>
+              <p class="text-xs text-[var(--text-secondary)]">گذار بی‌درز بین ترک‌های آلبوم‌های زنده و کلاسیک به همراه کراس‌فید نرم.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Showcase -->
+    <section id="features" class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="max-w-2xl space-y-3 mb-10" data-reveal>
+        <span class="inline-block px-3 py-1 rounded-full chip-emerald text-xs font-bold">امکانات کامل</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold">هر آنچه از یک پخش‌کننده مدرن انتظار دارید</h2>
+        <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+          ترکیب سرعت پایگاه‌داده بومی، پردازشگر صوتی پیشرفته و رابط کاربری شیشه‌ای زمردین.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="glass-card glass-card-interactive p-6 space-y-3" data-reveal>
+          <div class="w-11 h-11 rounded-2xl chip-emerald flex items-center justify-center">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+          </div>
+          <h3 class="text-lg font-bold">اکولایزر پارامتریک و گرافیکی + AutoEQ</h3>
+          <p class="text-sm text-[var(--text-secondary)]">
+            اکولایزر ۱۰ بانده با منحنی نرم، تقویت باس، فضاسازی سه‌بعدی، اکو، پیش‌تقویت و پروفایل‌های آماده AutoEQ.
+          </p>
+        </article>
+
+        <article class="glass-card glass-card-interactive p-6 space-y-3" data-reveal>
+          <div class="w-11 h-11 rounded-2xl chip-emerald flex items-center justify-center">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h3l2-6 4 12 3-8 2 4h4"/></svg>
+          </div>
+          <h3 class="text-lg font-bold">ویژوالایزر زنده FFT</h3>
+          <p class="text-sm text-[var(--text-secondary)]">
+            نمایشگر بلادرنگ طیف فرکانس، موج صدا، دایره صوتی، طیف‌نگار و VU متر با نرخ فریم روان.
+          </p>
+        </article>
+
+        <article class="glass-card glass-card-interactive p-6 space-y-3" data-reveal>
+          <div class="w-11 h-11 rounded-2xl chip-emerald flex items-center justify-center">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <h3 class="text-lg font-bold">متن آهنگ هماهنگ (LRC / LRCLIB)</h3>
+          <p class="text-sm text-[var(--text-secondary)]">
+            نمایش کارائوکه و خط‌به‌خط متن ترانه از فایل‌های محلی LRC یا دریافت اختیاری از LRCLIB و ویرایشگر تگ.
+          </p>
+        </article>
+
+        <article class="glass-card glass-card-interactive p-6 space-y-3" data-reveal>
+          <div class="w-11 h-11 rounded-2xl chip-emerald flex items-center justify-center">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold">مدیریت هوشمند پوشه و کتابخانه</h3>
+          <p class="text-sm text-[var(--text-secondary)]">
+            اسکن افزایشی سریع، مرور ساختار درختی پوشه‌ها، فیلتر زمان صوت، پشتیبانی M3U و لیست‌های پخش هوشمند.
+          </p>
+        </article>
+
+        <article class="glass-card glass-card-interactive p-6 space-y-3" data-reveal>
+          <div class="w-11 h-11 rounded-2xl chip-emerald flex items-center justify-center">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </div>
+          <h3 class="text-lg font-bold">ReplayGain 2.0، بدون وقفه و Crossfade</h3>
+          <p class="text-sm text-[var(--text-secondary)]">
+            یکسان‌سازی خودکار بلندی صدا بین آلبوم‌ها، پخش پیوسته بدون سکوت و ترکیب نرم میان قطعات.
+          </p>
+        </article>
+
+        <article class="glass-card glass-card-interactive p-6 space-y-3" data-reveal>
+          <div class="w-11 h-11 rounded-2xl chip-emerald flex items-center justify-center">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+          </div>
+          <h3 class="text-lg font-bold">WebDAV، پخش DLNA و رادیو اینترنتی</h3>
+          <p class="text-sm text-[var(--text-secondary)]">
+            پخش مستقیم از سرور خانگی NAS/WebDAV، ارسال صدا به اسپیکرهای UPnP/DLNA و گوش دادن به رادیوی وب.
+          </p>
+        </article>
+
+        <article class="glass-card glass-card-interactive p-6 space-y-3" data-reveal>
+          <div class="w-11 h-11 rounded-2xl chip-emerald flex items-center justify-center">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+          </div>
+          <h3 class="text-lg font-bold">Android Auto و حالت شب</h3>
+          <p class="text-sm text-[var(--text-secondary)]">
+            ادغام کامل با نمایشگر خودرو (<span lang="en">Android Auto</span>)، حالت ایمن رانندگی با ژست‌های لمسی، ویجت صفحه اصلی و ساعت کنار تخت.
+          </p>
+        </article>
+
+        <article class="glass-card glass-card-interactive p-6 space-y-3" data-reveal>
+          <div class="w-11 h-11 rounded-2xl chip-emerald flex items-center justify-center">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3 class="text-lg font-bold">پشتیبانی بومی فارسی و RTL</h3>
+          <p class="text-sm text-[var(--text-secondary)]">
+            طراحی دقیق راست‌به‌چپ با تایپوگرافی وزیرمتن، تم زمردین تیره و روشن، شخصی‌سازی رنگ و صفحه قفل اختصاصی.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Privacy Policy Section (Cafe Bazaar Compliant) -->
+    <section id="privacy" class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="glass-card p-6 sm:p-10 space-y-8" data-reveal>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--glass-border)] pb-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-block px-3 py-1 rounded-full chip-emerald text-xs font-bold">شفافیت کامل و انطباق با کافه‌بازار</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">سیاست حریم خصوصی نوارا</h2>
+            <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+              موسیقی و آرشیو صوتی شما فقط متعلق به خودتان است. نوارا بر پایه معماری آفلاین-محور ساخته شده و بدون نیاز به حساب کاربری کار می‌کند.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-[var(--text-muted)] shrink-0">آخرین به‌روزرسانی: ۱۴۰۵ / ۲۰۲۶</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="surface-well p-5 space-y-2.5">
+            <h3 class="font-bold text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent-primary)]" aria-hidden="true"></span>
+              <span>صفر جمع‌آوری داده و صفر ردیابی</span>
+            </h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              نوارا هیچ‌گونه اطلاعات شخصی، فهرست آهنگ‌ها، شناسه تبلیغاتی، موقعیت مکانی یا آمار استفاده را جمع‌آوری، ذخیره یا به سرورهای خارجی ارسال نمی‌کند. در این برنامه هیچ کتابخانه تحلیل رفتار (<span lang="en">Analytics</span>) یا شبکه تبلیغاتی وجود ندارد.
+            </p>
+          </div>
+
+          <div class="surface-well p-5 space-y-2.5 border-[var(--glass-border-strong)]">
+            <h3 class="font-bold text-base flex items-center gap-2 text-[var(--accent-primary)]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent-primary)]" aria-hidden="true"></span>
+              <span>شفاف‌سازی دسترسی <code dir="ltr" class="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--accent-container)]">RECORD_AUDIO</code></span>
+            </h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              دسترسی <code dir="ltr" class="font-mono text-xs">RECORD_AUDIO</code> به‌صورت پیش‌فرض غیرفعال است و <strong>صرفاً در لحظه‌ای که کاربر بخش اختیاری «ویژوالایزر زنده صدا» را فعال کند</strong> به‌صورت درخواستی (<span lang="en">On-Demand</span>) مطالبه می‌شود. سیستم‌عامل اندروید برای خواندن خروجی <span lang="en">Audio Session</span> جهت رسم طیف فرکانس به این مجوز نیاز دارد؛ نوارا هیچ صدایی را از میکروفون ضبط، ذخیره یا ارسال نمی‌کند.
+            </p>
+          </div>
+
+          <div class="surface-well p-5 space-y-2.5">
+            <h3 class="font-bold text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent-tertiary)]" aria-hidden="true"></span>
+              <span>دسترسی حافظه و کتابخانه محلی</span>
+            </h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              دسترسی خواندن فایل‌های صوتی (<code dir="ltr" class="font-mono text-xs">READ_MEDIA_AUDIO</code>) فقط برای شناسایی و پخش فایل‌های موسیقی روی حافظه دستگاه شما استفاده می‌شود. پایگاه‌داده و تنظیمات به شکل محلی روی دستگاه نگهداری شده و با خروجی <span lang="en">JSON</span> در اختیار شماست.
+            </p>
+          </div>
+
+          <div class="surface-well p-5 space-y-2.5">
+            <h3 class="font-bold text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent-tertiary)]" aria-hidden="true"></span>
+              <span>درخواست‌های شبکه کاملاً اختیاری</span>
+            </h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              اتصال اینترنت تنها زمانی برقرار می‌شود که شما خودتان قابلیت‌هایی مانند دریافت متن آهنگ (<span lang="en">LRCLIB</span>)، دانلود کاور آلبوم، رادیو اینترنتی یا اتصال به سرور <span lang="en">WebDAV / DLNA</span> شخصی خود را اجرا کنید.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Support Section -->
+    <section id="support" class="mx-auto max-w-6xl px-4 sm:px-6 pb-20">
+      <div class="glass-card p-6 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6" data-reveal>
+        <div class="space-y-3 max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full chip-emerald text-xs font-bold">ارتباط و پشتیبانی</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">پیشنهاد، گزارش خطا یا راهنمایی لازم دارید؟</h2>
+          <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+            برای ارسال بازخورد، پیشنهاد قابلیت جدید یا پیگیری مشکلات پخش در دستگاه خاص خود، مستقیم از طریق ایمیل با توسعه‌دهنده در ارتباط باشید.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+          <a href="mailto:alireza.abedi9310@gmail.com?subject=%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C%20%D9%86%D9%88%D8%A7%D8%B1%D8%A7%20(Navara)" class="btn-primary text-sm" dir="ltr">
+            <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>alireza.abedi9310@gmail.com</span>
+          </a>
+
+          <button id="copy-email-btn" type="button" data-email="alireza.abedi9310@gmail.com" class="btn-glass text-sm cursor-pointer">
+            کپی ایمیل
+          </button>
+        </div>
+      </div>
+      <p id="copy-email-status" aria-live="polite" class="mt-2 text-xs font-semibold text-[var(--accent-primary)] text-end min-h-[1.25rem]"></p>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="relative z-10 border-t border-[var(--glass-border)] bg-[var(--bg-surface)]/80 backdrop-blur-md">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[var(--text-secondary)]">
+      <div class="flex items-center gap-3">
+        <img src="assets/branding/app_icon.png" alt="نوارا" width="28" height="28" class="w-7 h-7 rounded-lg object-cover">
+        <span>© 2026 نوارا (<span lang="en">Navara</span>) — توسعه‌یافته توسط علیرضا عابدی</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5 text-xs sm:text-sm">
+        <a href="#features" class="hover:text-[var(--accent-primary)] no-underline">امکانات</a>
+        <a href="#privacy" class="hover:text-[var(--accent-primary)] no-underline">حریم خصوصی</a>
+        <a href="#support" class="hover:text-[var(--accent-primary)] no-underline">پشتیبانی</a>
+        <a href="en/" hreflang="en" lang="en" class="font-semibold text-[var(--accent-primary)] hover:underline no-underline">English</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

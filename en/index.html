@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('navara-theme');
+      const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="color-scheme"]').content = theme;
+    } catch (_) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+  <meta name="theme-color" content="#0B0D11">
+
+  <title>Navara | Studio-Grade Offline Android Music Player</title>
+  <meta name="description" content="Navara is an offline-first Android music player featuring a 32-bit Float DSP engine, 10-band EQ with AutoEQ, live FFT visualizer, synced LRCLIB lyrics, and zero tracking.">
+
+  <link rel="canonical" href="https://navara.alireza-abedi.ir/en">
+  <link rel="alternate" hreflang="fa" href="https://navara.alireza-abedi.ir/">
+  <link rel="alternate" hreflang="en" href="https://navara.alireza-abedi.ir/en">
+  <link rel="alternate" hreflang="x-default" href="https://navara.alireza-abedi.ir/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Navara">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fa_IR">
+  <meta property="og:title" content="Navara | Studio-Grade Offline Android Music Player">
+  <meta property="og:description" content="32-bit Float DSP, 10-band EQ + AutoEQ, real-time FFT visualizer, synced lyrics, and 100% private offline playback.">
+  <meta property="og:url" content="https://navara.alireza-abedi.ir/en">
+  <meta property="og:image" content="https://navara.alireza-abedi.ir/assets/branding/app_icon.png">
+  <meta property="og:image:alt" content="Navara music player official app icon">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Navara | Studio-Grade Android Music Player">
+  <meta name="twitter:description" content="Audiophile 32-bit DSP, emerald glassmorphism UI, and zero-telemetry privacy.">
+  <meta name="twitter:image" content="https://navara.alireza-abedi.ir/assets/branding/app_icon.png">
+
+  <link rel="icon" type="image/png" href="../assets/branding/app_icon.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/branding/navara_logo.svg">
+  <link rel="apple-touch-icon" href="../assets/branding/app_icon.png">
+
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script defer src="../assets/js/main.js"></script>
+</head>
+<body class="antialiased selection:bg-[var(--accent-container)] selection:text-[var(--accent-primary)]">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Ambient Emerald Aurora Layer -->
+  <div class="aurora-stage" aria-hidden="true">
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+    <div class="aurora-orb aurora-orb-3"></div>
+  </div>
+
+  <!-- Floating Glass Header -->
+  <header class="sticky top-3 z-50 mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="glass-nav rounded-full px-3 py-2 sm:px-5 sm:py-2.5 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 text-[var(--text-primary)] no-underline shrink-0">
+        <img src="../assets/branding/navara_logo_transparent.png" alt="Navara logo" width="34" height="34" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-contain">
+        <span class="font-extrabold text-lg tracking-tight">Navara</span>
+      </a>
+
+      <nav id="primary-nav" aria-label="Primary" class="hidden md:flex items-center gap-1 text-sm">
+        <a href="#audio-engine" class="nav-link no-underline">Audio Engine</a>
+        <a href="#features" class="nav-link no-underline">Features</a>
+        <a href="#privacy" class="nav-link no-underline">Privacy</a>
+        <a href="#support" class="nav-link no-underline">Support</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="../" hreflang="fa" lang="fa" class="btn-glass !min-h-[38px] !px-3 !py-1.5 text-xs sm:text-sm no-underline" aria-label="تغییر زبان به فارسی">
+          <span>فارسی</span>
+        </a>
+
+        <button id="theme-toggle" type="button" class="icon-btn px-2.5 gap-1.5 text-xs sm:text-sm" aria-label="Switch to light mode">
+          <svg class="theme-icon-light w-4 h-4 text-[var(--accent-primary)]" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-icon-dark w-4 h-4 text-[var(--accent-primary)]" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <span data-theme-label class="hidden sm:inline font-medium">Light</span>
+        </button>
+
+        <!-- Cafe Bazaar listing URL placeholder: replace package path once live on Cafe Bazaar -->
+        <a href="https://cafebazaar.ir/app/com.navara.player" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex btn-primary !min-h-[38px] !px-4 !py-1.5 text-xs sm:text-sm">
+          Cafe Bazaar
+        </a>
+
+        <button id="mobile-menu-btn" type="button" class="md:hidden icon-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
+          <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" hidden class="md:hidden mt-2 glass-card p-3">
+      <nav aria-label="Mobile" class="flex flex-col gap-1 text-sm">
+        <a href="#audio-engine" class="nav-link no-underline">Audio Engine &amp; DSP</a>
+        <a href="#features" class="nav-link no-underline">Features</a>
+        <a href="#privacy" class="nav-link no-underline">Privacy Policy</a>
+        <a href="#support" class="nav-link no-underline">Contact &amp; Support</a>
+        <a href="https://cafebazaar.ir/app/com.navara.player" target="_blank" rel="noopener noreferrer" class="btn-primary mt-2 text-sm">
+          Download on Cafe Bazaar
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="relative z-10">
+    <!-- Hero Section -->
+    <section id="top" class="mx-auto max-w-6xl px-4 sm:px-6 pt-10 pb-16 sm:pt-16 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full chip-emerald text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-[var(--accent-primary)]" aria-hidden="true"></span>
+            <span>Android 7.0+ · v1.6 · Offline-First &amp; Ad-Free</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+            <span class="text-emerald-gradient">Navara</span> — Studio-Precision
+            <span class="block mt-1">Music Player in Frosted Emerald</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-xl">
+            A crafted local music player for Android powered by a 32-bit Float DSP pipeline, 10-band EQ with AutoEQ headphone profiles, real-time FFT spectrum visualizers, synced LRCLIB lyrics, and zero personal data collection.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <!-- Cafe Bazaar Download CTA (placeholder URL ready for live Cafe Bazaar listing) -->
+            <a href="https://cafebazaar.ir/app/com.navara.player" target="_blank" rel="noopener noreferrer" class="btn-primary text-sm sm:text-base">
+              <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4"/>
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+              </svg>
+              <span>Download on Cafe Bazaar</span>
+            </a>
+
+            <a href="#features" class="btn-glass text-sm sm:text-base">
+              <span>Explore Features</span>
+            </a>
+          </div>
+
+          <ul class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-xs text-[var(--text-secondary)]" aria-label="Core highlights">
+            <li class="surface-well px-3 py-2.5 text-center font-medium">32-bit Float DSP</li>
+            <li class="surface-well px-3 py-2.5 text-center font-medium">10-Band + AutoEQ</li>
+            <li class="surface-well px-3 py-2.5 text-center font-medium">Synced LRC Lyrics</li>
+            <li class="surface-well px-3 py-2.5 text-center font-medium">Zero Telemetry</li>
+          </ul>
+        </div>
+
+        <!-- Interactive Glassmorphic Player & Visualizer Mockup -->
+        <div class="lg:col-span-6">
+          <div id="hero-player" class="glass-card p-5 sm:p-7 space-y-5">
+            <!-- Top Track Header -->
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="relative shrink-0">
+                  <div class="vinyl-disc w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center shadow-lg">
+                    <img src="../assets/branding/app_icon.png" alt="Navara album artwork" width="32" height="32" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover">
+                  </div>
+                </div>
+                <div class="min-w-0">
+                  <p id="player-track-title" class="font-bold text-base sm:text-lg truncate">Emerald Horizon</p>
+                  <p id="player-track-artist" class="text-xs sm:text-sm text-[var(--text-secondary)] truncate">Navara Acoustic · 24-bit Master</p>
+                  <span id="player-codec-badge" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-semibold chip-emerald max-w-full truncate">FLAC 96kHz · 32-bit DSP</span>
+                </div>
+              </div>
+
+              <!-- Visualizer Mode Switch -->
+              <div class="flex items-center gap-1 surface-well p-1 shrink-0" role="group" aria-label="Visualizer mode">
+                <button type="button" data-viz-mode="bars" aria-pressed="true" class="chip-emerald px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition">
+                  FFT
+                </button>
+                <button type="button" data-viz-mode="wave" aria-pressed="false" class="px-2.5 py-1 rounded-full text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer transition">
+                  Wave
+                </button>
+              </div>
+            </div>
+
+            <!-- Live FFT Canvas -->
+            <div class="surface-well p-3.5 sm:p-4">
+              <div class="flex items-center justify-between text-[11px] text-[var(--text-muted)] mb-2">
+                <span>Live FFT Spectrum Visualizer</span>
+                <span>20Hz — 20kHz</span>
+              </div>
+              <canvas id="fft-canvas" class="w-full h-28 sm:h-32 block rounded-xl" aria-label="Interactive audio spectrum visualizer preview"></canvas>
+            </div>
+
+            <!-- 10-Band EQ Preview + Presets -->
+            <div class="surface-well p-3.5 sm:p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--text-secondary)]">10-Band EQ &amp; AutoEQ</span>
+                <div class="flex flex-wrap gap-1.5" role="group" aria-label="Equalizer presets">
+                  <button type="button" data-eq-preset="emerald" aria-pressed="true" class="chip-emerald border border-transparent px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer">Emerald</button>
+                  <button type="button" data-eq-preset="flat" aria-pressed="false" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border border-[var(--glass-border)] text-[var(--text-secondary)] cursor-pointer">Flat</button>
+                  <button type="button" data-eq-preset="bass" aria-pressed="false" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border border-[var(--glass-border)] text-[var(--text-secondary)] cursor-pointer">Deep Bass</button>
+                  <button type="button" data-eq-preset="vocal" aria-pressed="false" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border border-[var(--glass-border)] text-[var(--text-secondary)] cursor-pointer">Vocal</button>
+                </div>
+              </div>
+              <div id="eq-bars-preview" class="grid grid-cols-10 gap-1.5 sm:gap-2 h-14 items-end px-1" aria-hidden="true">
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:70%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:78%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:64%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:55%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:46%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:60%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:70%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:76%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:72%"></div></div>
+                <div class="h-full flex items-end bg-[var(--track-rail)] rounded-full overflow-hidden"><div data-eq-bar class="w-full rounded-full bg-gradient-to-t from-[var(--accent-secondary)] to-[var(--accent-tertiary)] transition-all duration-300" style="height:66%"></div></div>
+              </div>
+            </div>
+
+            <!-- Synced Lyrics Strip -->
+            <div class="surface-well px-4 py-3 text-center space-y-1">
+              <p id="lyric-prev" class="text-xs text-[var(--text-muted)] truncate">In quiet darkness, pure harmonics wake</p>
+              <p id="lyric-active" class="text-sm sm:text-base font-bold text-[var(--accent-primary)] truncate">Every note sculpted by 32-bit float DSP</p>
+              <p id="lyric-next" class="text-xs text-[var(--text-muted)] truncate">Zero telemetry, zero noise — only music</p>
+            </div>
+
+            <!-- Scrubber & Playback Controls -->
+            <div class="space-y-3">
+              <div class="space-y-1.5">
+                <label for="player-scrubber" class="sr-only">Playback progress</label>
+                <input id="player-scrubber" type="range" min="0" max="248" value="68" class="navara-range">
+                <div class="flex justify-between text-[11px] font-medium text-[var(--text-muted)] tabular-nums">
+                  <span id="player-current-time">1:08</span>
+                  <span id="player-duration">4:08</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-center gap-4">
+                <button id="prev-track-btn" type="button" class="icon-btn" aria-label="Previous track">
+                  <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
+                  </svg>
+                </button>
+
+                <button id="player-play-btn" type="button" class="btn-primary !min-h-[48px] !w-12 !h-12 !p-0" aria-label="Pause player preview">
+                  <svg data-icon-play class="hidden w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  <svg data-icon-pause class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                  </svg>
+                </button>
+
+                <button id="next-track-btn" type="button" class="icon-btn" aria-label="Next track">
+                  <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audio Engine Highlight Strip -->
+    <section id="audio-engine" class="mx-auto max-w-6xl px-4 sm:px-6 py-12">
+      <div class="glass-card p-6 sm:p-10" data-reveal>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full chip-emerald text-xs font-bold">Acoustic Architecture</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">
+              Pure Signal Integrity, Tuned to Your Headphones
+            </h2>
+            <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+              Built for listeners who care about micro-detail: from internal 32-bit floating-point DSP and Direct Volume Control (DVC) to ReplayGain 2.0 loudness normalization.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="surface-well p-4 space-y-1.5">
+              <p class="text-2xl font-extrabold text-[var(--accent-primary)]">32-bit</p>
+              <h3 class="font-bold text-sm">Float DSP Engine</h3>
+              <p class="text-xs text-[var(--text-secondary)]">Headroom-safe processing across preamp, parametric bands, bass boost, and reverb.</p>
+            </div>
+            <div class="surface-well p-4 space-y-1.5">
+              <p class="text-2xl font-extrabold text-[var(--accent-primary)]">AutoEQ</p>
+              <h3 class="font-bold text-sm">Headphone Calibration</h3>
+              <p class="text-xs text-[var(--text-secondary)]">Built-in target curves to compensate frequency dips and peaks for your headphones.</p>
+            </div>
+            <div class="surface-well p-4 space-y-1.5">
+              <p class="text-2xl font-extrabold text-[var(--accent-primary)]">Gapless</p>
+              <h3 class="font-bold text-sm">Zero-Gap &amp; Crossfade</h3>
+              <p class="text-xs text-[var(--text-secondary)]">Seamless transitions for live albums and DJ mixes, plus configurable smooth crossfades.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Showcase -->
+    <section id="features" class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="max-w-2xl space-y-3 mb-10" data-reveal>
+        <span class="inline-block px-3 py-1 rounded-full chip-emerald text-xs font-bold">Core Capabilities</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold">Everything an Audiophile Player Should Be</h2>
+        <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+          Fast native library indexing, precision audio DSP, and tactile glassmorphism without bloat.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="glass-card glass-card-interactive p-6 space-y-3" data-reveal>
+          <div class="w-11 h-11 rounded-2xl chip-emerald flex items-center justify-center">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+          </div>
+          <h3 class="text-lg font-bold">Parametric &amp; Graphic EQ + AutoEQ</h3>
+          <p class="text-sm text-[var(--text-secondary)]">
+            10-band spline equalizer, preamp, bass boost, 3D virtualizer, reverb, and curated AutoEQ calibration presets.
+          </p>
+        </article>
+
+        <article class="glass-card glass-card-interactive p-6 space-y-3" data-reveal>
+          <div class="w-11 h-11 rounded-2xl chip-emerald flex items-center justify-center">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h3l2-6 4 12 3-8 2 4h4"/></svg>
+          </div>
+          <h3 class="text-lg font-bold">Live FFT Visualizer</h3>
+          <p class="text-sm text-[var(--text-secondary)]">
+            Real-time frequency bars, radial circle, harmonic waveform, spectrogram, and studio VU meter modes.
+          </p>
+        </article>
+
+        <article class="glass-card glass-card-interactive p-6 space-y-3" data-reveal>
+          <div class="w-11 h-11 rounded-2xl chip-emerald flex items-center justify-center">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <h3 class="text-lg font-bold">Synced Lyrics (LRC / LRCLIB)</h3>
+          <p class="text-sm text-[var(--text-secondary)]">
+            Kinetic karaoke-style synced lyrics from local .lrc files or optional LRCLIB lookup, plus inline metadata editor.
+          </p>
+        </article>
+
+        <article class="glass-card glass-card-interactive p-6 space-y-3" data-reveal>
+          <div class="w-11 h-11 rounded-2xl chip-emerald flex items-center justify-center">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold">Smart Folders &amp; Library Engine</h3>
+          <p class="text-sm text-[var(--text-secondary)]">
+            Fast incremental tag parser (ID3v2, FLAC, WAV), SQLite WAL index, folder browser, M3U import, and smart playlists.
+          </p>
+        </article>
+
+        <article class="glass-card glass-card-interactive p-6 space-y-3" data-reveal>
+          <div class="w-11 h-11 rounded-2xl chip-emerald flex items-center justify-center">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </div>
+          <h3 class="text-lg font-bold">ReplayGain 2.0, Gapless &amp; Crossfade</h3>
+          <p class="text-sm text-[var(--text-secondary)]">
+            Consistent loudness across mixed albums, zero-gap playback, smooth crossfade, and Direct Volume Control.
+          </p>
+        </article>
+
+        <article class="glass-card glass-card-interactive p-6 space-y-3" data-reveal>
+          <div class="w-11 h-11 rounded-2xl chip-emerald flex items-center justify-center">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+          </div>
+          <h3 class="text-lg font-bold">WebDAV, DLNA Cast &amp; Web Radio</h3>
+          <p class="text-sm text-[var(--text-secondary)]">
+            Stream directly from your NAS or WebDAV server, cast to UPnP/DLNA speakers, and listen to online radio stations.
+          </p>
+        </article>
+
+        <article class="glass-card glass-card-interactive p-6 space-y-3" data-reveal>
+          <div class="w-11 h-11 rounded-2xl chip-emerald flex items-center justify-center">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+          </div>
+          <h3 class="text-lg font-bold">Android Auto &amp; Bedside Standby</h3>
+          <p class="text-sm text-[var(--text-secondary)]">
+            Full Android Auto integration, gesture-first Car Driving Mode, Wear OS companion, widgets, and bedside clock view.
+          </p>
+        </article>
+
+        <article class="glass-card glass-card-interactive p-6 space-y-3" data-reveal>
+          <div class="w-11 h-11 rounded-2xl chip-emerald flex items-center justify-center">
+            <svg class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3 class="text-lg font-bold">Native Persian / RTL &amp; Glass UI</h3>
+          <p class="text-sm text-[var(--text-secondary)]">
+            Bilingual Persian &amp; English interface with Vazirmatn typography, Navara Emerald dark/light modes, and lockscreen player.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Privacy Policy Section (Cafe Bazaar Compliant) -->
+    <section id="privacy" class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="glass-card p-6 sm:p-10 space-y-8" data-reveal>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--glass-border)] pb-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-block px-3 py-1 rounded-full chip-emerald text-xs font-bold">Cafe Bazaar Compliant Privacy Commitment</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Privacy Policy</h2>
+            <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+              Your music library belongs strictly on your device. Navara is offline-first, requires no account, and never tracks your listening habits.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-[var(--text-muted)] shrink-0">Last updated: 2026</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="surface-well p-5 space-y-2.5">
+            <h3 class="font-bold text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent-primary)]" aria-hidden="true"></span>
+              <span>Zero Personal Data &amp; Zero Analytics</span>
+            </h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              Navara collects, stores, and transmits zero personal information, device identifiers, location data, or usage telemetry. There are no third-party advertising SDKs or behavioral trackers inside the app.
+            </p>
+          </div>
+
+          <div class="surface-well p-5 space-y-2.5 border-[var(--glass-border-strong)]">
+            <h3 class="font-bold text-base flex items-center gap-2 text-[var(--accent-primary)]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent-primary)]" aria-hidden="true"></span>
+              <span>On-Demand <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--accent-container)]">RECORD_AUDIO</code> Disclosure</span>
+            </h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              The <code class="font-mono text-xs">RECORD_AUDIO</code> permission is never requested at startup. It is prompted <strong>only on-demand when you explicitly enable the optional live audio visualizer</strong>, because Android's <code class="font-mono text-xs">Visualizer</code> API requires it to render real-time FFT spectrum frequencies of your playing music. Navara never records microphone speech and never saves or uploads audio.
+            </p>
+          </div>
+
+          <div class="surface-well p-5 space-y-2.5">
+            <h3 class="font-bold text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent-tertiary)]" aria-hidden="true"></span>
+              <span>Local Audio Storage &amp; Backups</span>
+            </h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              Media read permissions (<code class="font-mono text-xs">READ_MEDIA_AUDIO</code>) are used exclusively to scan and play your local audio files. Your library index and preferences stay on-device, with manual JSON export/import under your control.
+            </p>
+          </div>
+
+          <div class="surface-well p-5 space-y-2.5">
+            <h3 class="font-bold text-base flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent-tertiary)]" aria-hidden="true"></span>
+              <span>User-Initiated Network Features</span>
+            </h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              Network access is only triggered when you intentionally use optional features such as LRCLIB lyrics lookup, album artwork fetching, Web Radio streams, or connecting to your own WebDAV / UPnP / DLNA server.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Support Section -->
+    <section id="support" class="mx-auto max-w-6xl px-4 sm:px-6 pb-20">
+      <div class="glass-card p-6 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6" data-reveal>
+        <div class="space-y-3 max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full chip-emerald text-xs font-bold">Contact &amp; Support</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Questions, Bug Reports, or Feedback?</h2>
+          <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+            Reach out directly by email for device compatibility help, feature requests, or support inquiries.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+          <a href="mailto:alireza.abedi9310@gmail.com?subject=Navara%20Player%20Support" class="btn-primary text-sm">
+            <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>alireza.abedi9310@gmail.com</span>
+          </a>
+
+          <button id="copy-email-btn" type="button" data-email="alireza.abedi9310@gmail.com" class="btn-glass text-sm cursor-pointer">
+            Copy Email
+          </button>
+        </div>
+      </div>
+      <p id="copy-email-status" aria-live="polite" class="mt-2 text-xs font-semibold text-[var(--accent-primary)] text-end min-h-[1.25rem]"></p>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="relative z-10 border-t border-[var(--glass-border)] bg-[var(--bg-surface)]/80 backdrop-blur-md">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[var(--text-secondary)]">
+      <div class="flex items-center gap-3">
+        <img src="../assets/branding/app_icon.png" alt="Navara" width="28" height="28" class="w-7 h-7 rounded-lg object-cover">
+        <span>© 2026 Navara — Crafted by Alireza Abedi</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5 text-xs sm:text-sm">
+        <a href="#features" class="hover:text-[var(--accent-primary)] no-underline">Features</a>
+        <a href="#privacy" class="hover:text-[var(--accent-primary)] no-underline">Privacy</a>
+        <a href="#support" class="hover:text-[var(--accent-primary)] no-underline">Support</a>
+        <a href="../" hreflang="fa" lang="fa" class="font-semibold text-[var(--accent-primary)] hover:underline no-underline">فارسی</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
