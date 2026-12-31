@@ -116,9 +116,9 @@
         {
           file: '01-emerald-horizon.mp3',
           title: 'افق زمردین',
-          artist: 'نوارا امبینت · بدون کپی‌رایت',
-          codec: 'MP3 Stereo · 10-Band Web EQ',
-          duration: 32,
+          artist: 'رودز، کنترباس، ویبرافون و درام براش · جاز لوفای',
+          codec: 'MP3 160k · Lo-Fi Jazz Quartet',
+          duration: 44,
           lyrics: [
             'در سکوتِ شب، موجِ صدا جان می‌گیرد',
             'هر نت با دقتِ خالصِ استودیو می‌تپد',
@@ -129,9 +129,9 @@
         {
           file: '02-autumn-rain.mp3',
           title: 'بارانِ پاییزی',
-          artist: 'نوارا امبینت · باران و پیانو',
-          codec: 'MP3 Stereo · AutoEQ Ready',
-          duration: 32,
+          artist: 'پیانو گرند، ویولنسل، زهی و باران آرام',
+          codec: 'MP3 160k · Cinematic Ballad',
+          duration: 44,
           lyrics: [
             'قطره‌های باران روی شیشه می‌لغزند',
             'طیفِ زنده با هر ضرباهنگ اوج می‌گیرد',
@@ -142,9 +142,9 @@
         {
           file: '03-desert-dawn.mp3',
           title: 'سپیده‌دم کویر',
-          artist: 'نوارا امبینت · ملودی آرام مدال',
-          codec: 'MP3 Stereo · 32-bit Web Audio',
-          duration: 32,
+          artist: 'گیتار نایلون، چنگ، پن‌فلوت و کوبه‌ای آرام',
+          codec: 'MP3 160k · World Acoustic',
+          duration: 43,
           lyrics: [
             'از دلِ سکوت تا طنینِ آرامِ سیم‌ها',
             'پخشِ بدون وقفه میانِ قطعاتِ آلبوم',
@@ -157,9 +157,9 @@
         {
           file: '01-emerald-horizon.mp3',
           title: 'Emerald Horizon',
-          artist: 'Navara Ambient · Royalty-Free',
-          codec: 'MP3 Stereo · 10-Band Web EQ',
-          duration: 32,
+          artist: 'Rhodes, Upright Bass, Vibes & Brush Drums',
+          codec: 'MP3 160k · Lo-Fi Jazz Quartet',
+          duration: 44,
           lyrics: [
             'In quiet darkness, pure harmonics wake',
             'Every note sculpted by 32-bit float DSP',
@@ -170,9 +170,9 @@
         {
           file: '02-autumn-rain.mp3',
           title: 'Autumn Rain',
-          artist: 'Navara Ambient · Felt Piano & Rain',
-          codec: 'MP3 Stereo · AutoEQ Ready',
-          duration: 32,
+          artist: 'Grand Piano, Solo Cello, Strings & Rain',
+          codec: 'MP3 160k · Cinematic Ballad',
+          duration: 44,
           lyrics: [
             'Raindrops shimmer across frosted glass',
             'Real-time FFT bars dance on every transient',
@@ -183,9 +183,9 @@
         {
           file: '03-desert-dawn.mp3',
           title: 'Desert Dawn',
-          artist: 'Navara Ambient · Modal Drone',
-          codec: 'MP3 Stereo · 32-bit Web Audio',
-          duration: 32,
+          artist: 'Nylon Guitar, Harp, Pan Flute & Congas',
+          codec: 'MP3 160k · World Acoustic',
+          duration: 43,
           lyrics: [
             'From hushed drones to gentle plucked strings',
             'Seamless gapless flow across every track',
@@ -235,8 +235,10 @@
         return filter;
       });
       analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 256;
-      analyser.smoothingTimeConstant = 0.8;
+      analyser.fftSize = 512;
+      analyser.minDecibels = -84;
+      analyser.maxDecibels = -16;
+      analyser.smoothingTimeConstant = 0.72;
       gainNode = audioCtx.createGain();
       gainNode.gain.value = audioEl.muted ? 0 : 0.85;
 
@@ -528,9 +530,27 @@
     for (let i = 0; i < BAND_COUNT; i++) {
       let target;
       if (hasLiveAudio) {
-        // Map musically across low -> upper spectrum bins
-        const bin = Math.min(freqData.length - 1, Math.floor(Math.pow(i / BAND_COUNT, 1.35) * freqData.length * 0.72));
-        target = Math.max(0.08, Math.min(0.96, (freqData[bin] / 255) * 1.18));
+        // Logarithmic multi-bin band averaging (30 Hz -> 14 kHz)
+        const nyquist = (audioCtx?.sampleRate || 44100) / 2;
+        const minF = 30;
+        const maxF = 14000;
+        const fLow = minF * Math.pow(maxF / minF, i / BAND_COUNT);
+        const fHigh = minF * Math.pow(maxF / minF, (i + 1) / BAND_COUNT);
+        const binStart = Math.max(0, Math.floor((fLow / nyquist) * freqData.length));
+        const binEnd = Math.min(freqData.length - 1, Math.max(binStart, Math.ceil((fHigh / nyquist) * freqData.length)));
+        let sum = 0;
+        let peak = 0;
+        const count = binEnd - binStart + 1;
+        for (let b = binStart; b <= binEnd; b++) {
+          const val = freqData[b];
+          sum += val;
+          if (val > peak) peak = val;
+        }
+        // Blend average + peak for punchy musical response across bass/mid/treble
+        const energy = ((sum / count) * 0.55 + peak * 0.45) / 255;
+        // Gentle tilt compensation so upper harmonics remain lively
+        const tilt = 0.9 + (i / BAND_COUNT) * 0.45;
+        target = Math.max(0.06, Math.min(0.98, energy * tilt));
       } else {
         const norm = i / (BAND_COUNT - 1);
         const eqIdx = Math.min(gains.length - 1, Math.floor(norm * gains.length));
@@ -538,7 +558,7 @@
         target = Math.min(0.68, Math.max(0.12, (0.28 + 0.16 * Math.sin(i * 0.55 + phase * 0.5)) * eqBoost));
       }
 
-      bandHeights[i] += (target - bandHeights[i]) * (hasLiveAudio ? 0.38 : 0.22);
+      bandHeights[i] += (target - bandHeights[i]) * (hasLiveAudio ? 0.42 : 0.22);
       if (bandHeights[i] > peakCaps[i]) {
         peakCaps[i] = bandHeights[i];
       } else {
