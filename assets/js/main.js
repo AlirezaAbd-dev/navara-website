@@ -82,12 +82,13 @@
     });
   }
 
-  /* ---------- 3. Interactive Player, EQ & Live FFT Visualizer ---------- */
+  /* ---------- 3. Interactive Real Audio Player, 10-Band Web Audio EQ & Live FFT ---------- */
   const playerCard = document.getElementById('hero-player');
   const canvas = document.getElementById('fft-canvas');
   const playBtn = document.getElementById('player-play-btn');
   const prevBtn = document.getElementById('prev-track-btn');
   const nextBtn = document.getElementById('next-track-btn');
+  const muteBtn = document.getElementById('player-mute-btn');
   const scrubber = document.getElementById('player-scrubber');
   const currentTimeEl = document.getElementById('player-current-time');
   const durationEl = document.getElementById('player-duration');
@@ -100,7 +101,9 @@
   const eqBarsContainer = document.getElementById('eq-bars-preview');
   const presetBtns = document.querySelectorAll('[data-eq-preset]');
   const vizModeBtns = document.querySelectorAll('[data-viz-mode]');
+  const audioBase = playerCard?.dataset.audioBase || 'assets/audio/';
 
+  const EQ_FREQS = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
   const EQ_PRESETS = {
     emerald: [3.5, 4.5, 2.5, 0.5, -1.0, 1.5, 3.0, 4.0, 3.5, 2.5],
     flat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -111,10 +114,11 @@
   const TRACKS = isFa
     ? [
         {
+          file: '01-emerald-horizon.mp3',
           title: 'افق زمردین',
-          artist: 'نوارا آکوستیک · مستر ۲۴ بیت',
-          codec: 'FLAC 96kHz · 32-bit DSP',
-          duration: 248,
+          artist: 'نوارا امبینت · بدون کپی‌رایت',
+          codec: 'MP3 Stereo · 10-Band Web EQ',
+          duration: 32,
           lyrics: [
             'در سکوتِ شب، موجِ صدا جان می‌گیرد',
             'هر نت با دقتِ خالصِ استودیو می‌تپد',
@@ -123,10 +127,11 @@
           ]
         },
         {
+          file: '02-autumn-rain.mp3',
           title: 'بارانِ پاییزی',
-          artist: 'گروه نوا · اجرای زنده آکوستیک',
-          codec: 'WAV 48kHz · AutoEQ فعال',
-          duration: 214,
+          artist: 'نوارا امبینت · باران و پیانو',
+          codec: 'MP3 Stereo · AutoEQ Ready',
+          duration: 32,
           lyrics: [
             'قطره‌های باران روی شیشه می‌لغزند',
             'طیفِ زنده با هر ضرباهنگ اوج می‌گیرد',
@@ -135,24 +140,26 @@
           ]
         },
         {
+          file: '03-desert-dawn.mp3',
           title: 'سپیده‌دم کویر',
-          artist: 'کیهان کلهر و همنوازان (نمونه نمایشی)',
-          codec: 'ALAC · ReplayGain 2.0',
-          duration: 282,
+          artist: 'نوارا امبینت · ملودی آرام مدال',
+          codec: 'MP3 Stereo · 32-bit Web Audio',
+          duration: 32,
           lyrics: [
-            'از دلِ سکوت تا اوجِ کمانچه و تار',
+            'از دلِ سکوت تا طنینِ آرامِ سیم‌ها',
             'پخشِ بدون وقفه میانِ قطعاتِ آلبوم',
-            'تنظیمِ خودکارِ هدفون با پروفایل AutoEQ',
+            'اکولایزر زنده برای تنظیم دقیق صدا',
             'تجربه‌ای خالص و آفلاین روی اندروید'
           ]
         }
       ]
     : [
         {
+          file: '01-emerald-horizon.mp3',
           title: 'Emerald Horizon',
-          artist: 'Navara Acoustic · 24-bit Master',
-          codec: 'FLAC 96kHz · 32-bit DSP',
-          duration: 248,
+          artist: 'Navara Ambient · Royalty-Free',
+          codec: 'MP3 Stereo · 10-Band Web EQ',
+          duration: 32,
           lyrics: [
             'In quiet darkness, pure harmonics wake',
             'Every note sculpted by 32-bit float DSP',
@@ -161,10 +168,11 @@
           ]
         },
         {
-          title: 'Autumn Resonance',
-          artist: 'Nava Ensemble · Live Unplugged',
-          codec: 'WAV 48kHz · AutoEQ On',
-          duration: 214,
+          file: '02-autumn-rain.mp3',
+          title: 'Autumn Rain',
+          artist: 'Navara Ambient · Felt Piano & Rain',
+          codec: 'MP3 Stereo · AutoEQ Ready',
+          duration: 32,
           lyrics: [
             'Raindrops shimmer across frosted glass',
             'Real-time FFT bars dance on every transient',
@@ -173,58 +181,184 @@
           ]
         },
         {
+          file: '03-desert-dawn.mp3',
           title: 'Desert Dawn',
-          artist: 'Silk Strings · Gapless Session',
-          codec: 'FLAC · ReplayGain 2.0',
-          duration: 282,
+          artist: 'Navara Ambient · Modal Drone',
+          codec: 'MP3 Stereo · 32-bit Web Audio',
+          duration: 32,
           lyrics: [
-            'From hushed bows to resonant strings',
+            'From hushed drones to gentle plucked strings',
             'Seamless gapless flow across every track',
-            'AutoEQ calibration curves tuned in real time',
+            'Live 10-band Web Audio EQ presets ready',
             'Offline-first audiophile craft on Android'
           ]
         }
       ];
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let isPlaying = !reducedMotion;
+  let isPlaying = false;
   let currentTrackIndex = 0;
   let activePreset = 'emerald';
   let vizMode = 'bars';
-  let progressSeconds = 68;
+  let progressSeconds = 0;
   let phase = 0;
   let lastTick = performance.now();
 
+  // Real HTMLAudioElement + lazy Web Audio API graph
+  const audioEl = new Audio();
+  audioEl.id = 'navara-sample-audio';
+  audioEl.preload = 'metadata';
+  audioEl.crossOrigin = 'anonymous';
+  audioEl.hidden = true;
+  if (playerCard) playerCard.appendChild(audioEl);
+
+  let audioCtx = null;
+  let eqFilters = [];
+  let analyser = null;
+  let gainNode = null;
+  let freqData = null;
+  let timeData = null;
+
+  function ensureAudioGraph() {
+    if (audioCtx) return true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return false;
+    try {
+      audioCtx = new AudioCtx();
+      const source = audioCtx.createMediaElementSource(audioEl);
+      eqFilters = EQ_FREQS.map((freq) => {
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'peaking';
+        filter.frequency.value = freq;
+        filter.Q.value = 1.4;
+        filter.gain.value = 0;
+        return filter;
+      });
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.8;
+      gainNode = audioCtx.createGain();
+      gainNode.gain.value = audioEl.muted ? 0 : 0.85;
+
+      let node = source;
+      for (const filter of eqFilters) {
+        node.connect(filter);
+        node = filter;
+      }
+      node.connect(analyser);
+      analyser.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      timeData = new Uint8Array(analyser.fftSize);
+      applyEqToAudio();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function applyEqToAudio() {
+    const gains = EQ_PRESETS[activePreset] || EQ_PRESETS.emerald;
+    if (!eqFilters.length || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    eqFilters.forEach((filter, idx) => {
+      filter.gain.setTargetAtTime(gains[idx] ?? 0, now, 0.04);
+    });
+  }
+
+  function updateMuteUI() {
+    if (!muteBtn) return;
+    const muted = audioEl.muted;
+    const onIcon = muteBtn.querySelector('[data-icon-sound-on]');
+    const offIcon = muteBtn.querySelector('[data-icon-sound-off]');
+    if (onIcon) onIcon.classList.toggle('hidden', muted);
+    if (offIcon) offIcon.classList.toggle('hidden', !muted);
+    muteBtn.setAttribute(
+      'aria-label',
+      muted ? (isFa ? 'وصل صدا' : 'Unmute audio') : (isFa ? 'قطع صدا' : 'Mute audio')
+    );
+  }
+
   const BAND_COUNT = 28;
-  const bandHeights = new Float32Array(BAND_COUNT).fill(0.28);
-  const peakCaps = new Float32Array(BAND_COUNT).fill(0.32);
+  const bandHeights = new Float32Array(BAND_COUNT).fill(0.22);
+  const peakCaps = new Float32Array(BAND_COUNT).fill(0.24);
 
   function formatTime(sec) {
-    const clamped = Math.max(0, Math.floor(sec));
+    const clamped = Math.max(0, Math.floor(Number.isFinite(sec) ? sec : 0));
     const m = Math.floor(clamped / 60);
     const s = clamped % 60;
     return `${m}:${String(s).padStart(2, '0')}`;
   }
 
+  function getTrackDuration() {
+    if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+      return audioEl.duration;
+    }
+    return TRACKS[currentTrackIndex].duration;
+  }
+
+  function loadTrack(index, autoplay = false) {
+    currentTrackIndex = (index + TRACKS.length) % TRACKS.length;
+    const track = TRACKS[currentTrackIndex];
+    progressSeconds = 0;
+    audioEl.src = `${audioBase}${track.file}`;
+    audioEl.load();
+    updateTrackUI();
+    if (autoplay) {
+      playAudio();
+    }
+  }
+
+  async function playAudio() {
+    ensureAudioGraph();
+    if (audioCtx && audioCtx.state === 'suspended') {
+      try {
+        await audioCtx.resume();
+      } catch (_) {
+        /* ignore */
+      }
+    }
+    try {
+      await audioEl.play();
+      isPlaying = true;
+    } catch (_) {
+      isPlaying = false;
+    }
+    lastTick = performance.now();
+    updatePlayStateUI();
+  }
+
+  function pauseAudio() {
+    audioEl.pause();
+    isPlaying = false;
+    updatePlayStateUI();
+  }
+
   function updateTrackUI() {
     const track = TRACKS[currentTrackIndex];
+    const dur = getTrackDuration();
     if (trackTitleEl) trackTitleEl.textContent = track.title;
     if (trackArtistEl) trackArtistEl.textContent = track.artist;
     if (trackCodecEl) trackCodecEl.textContent = track.codec;
-    if (durationEl) durationEl.textContent = formatTime(track.duration);
+    if (durationEl) durationEl.textContent = formatTime(dur);
     if (scrubber) {
-      scrubber.max = String(track.duration);
-      scrubber.value = String(Math.floor(progressSeconds));
+      scrubber.max = String(dur);
+      scrubber.value = String(progressSeconds);
     }
     updateLyricsAndTime();
   }
 
   function updateLyricsAndTime() {
     const track = TRACKS[currentTrackIndex];
+    const dur = getTrackDuration();
     if (currentTimeEl) currentTimeEl.textContent = formatTime(progressSeconds);
-    if (scrubber) scrubber.value = String(Math.floor(progressSeconds));
+    if (scrubber) {
+      scrubber.max = String(dur);
+      scrubber.value = String(Math.min(dur, progressSeconds));
+    }
 
-    const ratio = progressSeconds / track.duration;
+    const ratio = dur > 0 ? progressSeconds / dur : 0;
     const idx = Math.min(track.lyrics.length - 1, Math.floor(ratio * track.lyrics.length));
     if (lyricPrevEl) lyricPrevEl.textContent = idx > 0 ? track.lyrics[idx - 1] : '♪';
     if (lyricActiveEl) lyricActiveEl.textContent = track.lyrics[idx];
@@ -256,11 +390,28 @@
       playBtn.setAttribute(
         'aria-label',
         isPlaying
-          ? (isFa ? 'توقف پیش‌نمایش پخش‌کننده' : 'Pause player preview')
-          : (isFa ? 'پخش پیش‌نمایش پخش‌کننده' : 'Play player preview')
+          ? (isFa ? 'توقف پخش موسیقی' : 'Pause sample music')
+          : (isFa ? 'پخش موسیقی نمونه' : 'Play sample music')
       );
     }
   }
+
+  audioEl.addEventListener('loadedmetadata', updateTrackUI);
+  audioEl.addEventListener('timeupdate', () => {
+    progressSeconds = audioEl.currentTime;
+    updateLyricsAndTime();
+  });
+  audioEl.addEventListener('ended', () => {
+    loadTrack(currentTrackIndex + 1, true);
+  });
+  audioEl.addEventListener('play', () => {
+    isPlaying = true;
+    updatePlayStateUI();
+  });
+  audioEl.addEventListener('pause', () => {
+    isPlaying = false;
+    updatePlayStateUI();
+  });
 
   presetBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -273,6 +424,7 @@
         b.classList.toggle('border-[var(--glass-border)]', !selected);
       });
       updateEqBars();
+      applyEqToAudio();
     });
   });
 
@@ -291,31 +443,40 @@
 
   if (playBtn) {
     playBtn.addEventListener('click', () => {
-      isPlaying = !isPlaying;
-      lastTick = performance.now();
-      updatePlayStateUI();
+      if (isPlaying) pauseAudio();
+      else playAudio();
     });
   }
 
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
-      currentTrackIndex = (currentTrackIndex - 1 + TRACKS.length) % TRACKS.length;
-      progressSeconds = 24;
-      updateTrackUI();
+      loadTrack(currentTrackIndex - 1, isPlaying);
     });
   }
 
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
-      currentTrackIndex = (currentTrackIndex + 1) % TRACKS.length;
-      progressSeconds = 18;
-      updateTrackUI();
+      loadTrack(currentTrackIndex + 1, isPlaying);
+    });
+  }
+
+  if (muteBtn) {
+    muteBtn.addEventListener('click', () => {
+      audioEl.muted = !audioEl.muted;
+      if (gainNode && audioCtx) {
+        gainNode.gain.setTargetAtTime(audioEl.muted ? 0 : 0.85, audioCtx.currentTime, 0.03);
+      }
+      updateMuteUI();
     });
   }
 
   if (scrubber) {
     scrubber.addEventListener('input', () => {
-      progressSeconds = Number(scrubber.value);
+      const target = Number(scrubber.value);
+      progressSeconds = target;
+      if (Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+        audioEl.currentTime = Math.min(audioEl.duration, Math.max(0, target));
+      }
       updateLyricsAndTime();
     });
   }
@@ -357,19 +518,27 @@
 
     const colors = getPaletteColors();
     const gains = EQ_PRESETS[activePreset] || EQ_PRESETS.emerald;
+    const hasLiveAudio = isPlaying && analyser && freqData && timeData && !audioEl.paused;
+
+    if (hasLiveAudio) {
+      analyser.getByteFrequencyData(freqData);
+      analyser.getByteTimeDomainData(timeData);
+    }
 
     for (let i = 0; i < BAND_COUNT; i++) {
-      const norm = i / (BAND_COUNT - 1);
-      const eqIdx = Math.min(gains.length - 1, Math.floor(norm * gains.length));
-      const eqBoost = 1 + (gains[eqIdx] / 14);
-      const waveA = Math.sin(phase * 1.9 + i * 0.42) * 0.24;
-      const waveB = Math.cos(phase * 3.1 - i * 0.28) * 0.16;
-      const envelope = 0.42 + 0.34 * Math.sin(norm * Math.PI);
-      const target = isPlaying
-        ? Math.min(0.95, Math.max(0.10, (envelope + waveA + waveB) * eqBoost))
-        : Math.min(0.75, Math.max(0.14, (0.36 + 0.18 * Math.sin(i * 0.55)) * eqBoost));
+      let target;
+      if (hasLiveAudio) {
+        // Map musically across low -> upper spectrum bins
+        const bin = Math.min(freqData.length - 1, Math.floor(Math.pow(i / BAND_COUNT, 1.35) * freqData.length * 0.72));
+        target = Math.max(0.08, Math.min(0.96, (freqData[bin] / 255) * 1.18));
+      } else {
+        const norm = i / (BAND_COUNT - 1);
+        const eqIdx = Math.min(gains.length - 1, Math.floor(norm * gains.length));
+        const eqBoost = 1 + (gains[eqIdx] / 18);
+        target = Math.min(0.68, Math.max(0.12, (0.28 + 0.16 * Math.sin(i * 0.55 + phase * 0.5)) * eqBoost));
+      }
 
-      bandHeights[i] += (target - bandHeights[i]) * (isPlaying ? 0.18 : 0.35);
+      bandHeights[i] += (target - bandHeights[i]) * (hasLiveAudio ? 0.38 : 0.22);
       if (bandHeights[i] > peakCaps[i]) {
         peakCaps[i] = bandHeights[i];
       } else {
@@ -384,16 +553,26 @@
 
     if (vizMode === 'wave') {
       ctx.beginPath();
-      const midY = height * 0.55;
-      for (let i = 0; i < BAND_COUNT; i++) {
-        const x = (i / (BAND_COUNT - 1)) * width;
-        const amp = bandHeights[i] * height * 0.42;
-        const y = midY - Math.sin(i * 0.5 + phase * 1.4) * amp;
-        if (i === 0) ctx.moveTo(x, y);
-        else {
-          const prevX = ((i - 1) / (BAND_COUNT - 1)) * width;
-          const cx = (prevX + x) / 2;
-          ctx.quadraticCurveTo(cx, y, x, y);
+      const midY = height * 0.52;
+      if (hasLiveAudio) {
+        for (let i = 0; i < timeData.length; i++) {
+          const x = (i / (timeData.length - 1)) * width;
+          const v = (timeData[i] - 128) / 128;
+          const y = midY + v * height * 0.44;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+      } else {
+        for (let i = 0; i < BAND_COUNT; i++) {
+          const x = (i / (BAND_COUNT - 1)) * width;
+          const amp = bandHeights[i] * height * 0.28;
+          const y = midY - Math.sin(i * 0.5 + phase) * amp;
+          if (i === 0) ctx.moveTo(x, y);
+          else {
+            const prevX = ((i - 1) / (BAND_COUNT - 1)) * width;
+            const cx = (prevX + x) / 2;
+            ctx.quadraticCurveTo(cx, y, x, y);
+          }
         }
       }
       ctx.strokeStyle = grad;
@@ -404,7 +583,7 @@
       ctx.lineTo(width, height);
       ctx.lineTo(0, height);
       ctx.closePath();
-      ctx.globalAlpha = 0.18;
+      ctx.globalAlpha = 0.16;
       ctx.fillStyle = grad;
       ctx.fill();
       ctx.globalAlpha = 1;
@@ -439,26 +618,18 @@
     const dt = Math.min(0.05, (now - lastTick) / 1000);
     lastTick = now;
 
-    if (isPlaying) {
-      phase += dt * 2.4;
-      progressSeconds += dt;
-      const track = TRACKS[currentTrackIndex];
-      if (progressSeconds >= track.duration) {
-        currentTrackIndex = (currentTrackIndex + 1) % TRACKS.length;
-        progressSeconds = 0;
-        updateTrackUI();
-      } else {
-        updateLyricsAndTime();
-      }
+    if (!reducedMotion && isPlaying) {
+      phase += dt * 1.4;
     }
 
     drawVisualizerFrame();
     requestAnimationFrame(animate);
   }
 
-  updateTrackUI();
+  loadTrack(0, false);
   updateEqBars();
   updatePlayStateUI();
+  updateMuteUI();
   if (canvas) {
     window.addEventListener('resize', drawVisualizerFrame);
     window.addEventListener('navara:themechange', drawVisualizerFrame);
@@ -550,6 +721,86 @@
     window.addEventListener('scroll', toggleBackToTop, { passive: true });
     backToTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---------- 7. Showcase Carousel & Native <dialog> Lightbox ---------- */
+  const showcaseTrack = document.getElementById('showcase-track');
+  const showcasePrev = document.getElementById('showcase-prev');
+  const showcaseNext = document.getElementById('showcase-next');
+  const showcaseCards = Array.from(document.querySelectorAll('.showcase-card'));
+  const lightbox = document.getElementById('showcase-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const lightboxCounter = document.getElementById('lightbox-counter');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
+
+  if (showcaseTrack && showcasePrev && showcaseNext) {
+    const scrollStep = 300;
+    const isRtl = html.dir === 'rtl';
+    showcasePrev.addEventListener('click', () => {
+      showcaseTrack.scrollBy({
+        left: isRtl ? scrollStep : -scrollStep,
+        behavior: reducedMotion ? 'auto' : 'smooth'
+      });
+    });
+    showcaseNext.addEventListener('click', () => {
+      showcaseTrack.scrollBy({
+        left: isRtl ? -scrollStep : scrollStep,
+        behavior: reducedMotion ? 'auto' : 'smooth'
+      });
+    });
+  }
+
+  let activeLightboxIdx = 0;
+
+  function renderLightboxSlide(index) {
+    if (!showcaseCards.length || !lightboxImg) return;
+    activeLightboxIdx = (index + showcaseCards.length) % showcaseCards.length;
+    const card = showcaseCards[activeLightboxIdx];
+    const src = card.dataset.fullSrc || card.querySelector('img')?.getAttribute('src') || '';
+    const title = card.dataset.caption || card.querySelector('img')?.getAttribute('alt') || '';
+    lightboxImg.setAttribute('src', src);
+    lightboxImg.setAttribute('alt', title);
+    if (lightboxTitle) lightboxTitle.textContent = title;
+    if (lightboxCounter) lightboxCounter.textContent = `${activeLightboxIdx + 1} / ${showcaseCards.length}`;
+  }
+
+  if (lightbox && showcaseCards.length) {
+    showcaseCards.forEach((card, idx) => {
+      card.addEventListener('click', () => {
+        renderLightboxSlide(idx);
+        if (typeof lightbox.showModal === 'function') {
+          lightbox.showModal();
+        } else {
+          lightbox.setAttribute('open', '');
+        }
+      });
+    });
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener('click', () => lightbox.close());
+    }
+    if (lightboxPrev) {
+      lightboxPrev.addEventListener('click', () => renderLightboxSlide(activeLightboxIdx - 1));
+    }
+    if (lightboxNext) {
+      lightboxNext.addEventListener('click', () => renderLightboxSlide(activeLightboxIdx + 1));
+    }
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+
+    lightbox.addEventListener('keydown', (event) => {
+      const isRtl = html.dir === 'rtl';
+      if (event.key === 'ArrowRight') {
+        renderLightboxSlide(activeLightboxIdx + (isRtl ? -1 : 1));
+      } else if (event.key === 'ArrowLeft') {
+        renderLightboxSlide(activeLightboxIdx + (isRtl ? 1 : -1));
+      }
     });
   }
 })();

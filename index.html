@@ -21,7 +21,10 @@
   <meta name="keywords" content="نوارا, Navara, پخش کننده موسیقی اندروید, موزیک پلیر اندروید, اکولایزر ۱۰ بانده, AutoEQ, FLAC, Hi-Res, متن هماهنگ آهنگ, LRCLIB, آفلاین, بدون تبلیغات, کافه‌بازار">
   <meta name="author" content="علیرضا عابدی (Alireza Abedi)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <!-- Google Search Console: replace content value with your verification token -->
+  <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE"> -->
 
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/Vazirmatn-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/Vazirmatn-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
@@ -38,16 +41,26 @@
   <meta property="og:title" content="نوارا (Navara) | پخش‌کننده موسیقی استودیویی برای اندروید">
   <meta property="og:description" content="موتور ۳۲ بیت Float DSP، اکولایزر ۱۰ بانده + AutoEQ، ویژوالایزر FFT، متن هماهنگ LRCLIB و ۱۰۰٪ آفلاین بدون ردیابی.">
   <meta property="og:url" content="https://navara.alireza-abedi.ir/">
-  <meta property="og:image" content="https://navara.alireza-abedi.ir/assets/branding/app_icon.png">
+  <meta property="og:image" content="https://navara.alireza-abedi.ir/assets/branding/og-banner-fa.png">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1024">
-  <meta property="og:image:height" content="1024">
-  <meta property="og:image:alt" content="آیکون رسمی پخش‌کننده موسیقی نوارا">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="نوارا — پخش‌کننده موسیقی استودیویی اندروید">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="نوارا (Navara) | پخش‌کننده موسیقی اندروید">
   <meta name="twitter:description" content="کیفیت استودیویی، طراحی شیشه‌ای زمردین و احترام کامل به حریم خصوصی.">
-  <meta name="twitter:image" content="https://navara.alireza-abedi.ir/assets/branding/app_icon.png">
+  <meta name="twitter:image" content="https://navara.alireza-abedi.ir/assets/branding/og-banner-fa.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "نوارا (Navara)",
+    "url": "https://navara.alireza-abedi.ir/",
+    "inLanguage": "fa"
+  }
+  </script>
 
   <script type="application/ld+json">
   {
@@ -62,7 +75,15 @@
     "url": "https://navara.alireza-abedi.ir/",
     "downloadUrl": "https://cafebazaar.ir/app/com.navara.player",
     "installUrl": "https://cafebazaar.ir/app/com.navara.player",
-    "image": "https://navara.alireza-abedi.ir/assets/branding/app_icon.png",
+    "image": "https://navara.alireza-abedi.ir/assets/branding/og-banner-fa.png",
+    "screenshot": [
+      "https://navara.alireza-abedi.ir/assets/showcase/fa/01-now-playing.webp",
+      "https://navara.alireza-abedi.ir/assets/showcase/fa/02-equalizer-dsp.webp",
+      "https://navara.alireza-abedi.ir/assets/showcase/fa/03-fft-visualizer.webp",
+      "https://navara.alireza-abedi.ir/assets/showcase/fa/04-headphone-autoeq.webp",
+      "https://navara.alireza-abedi.ir/assets/showcase/fa/05-synced-lyrics.webp",
+      "https://navara.alireza-abedi.ir/assets/showcase/fa/06-standby-mode.webp"
+    ],
     "description": "پخش‌کننده موسیقی آفلاین اندروید با موتور صوتی ۳۲ بیتی Float DSP، اکولایزر ۱۰ بانده و AutoEQ، ویژوالایزر زنده FFT، متن هماهنگ LRCLIB و صفر جمع‌آوری داده.",
     "author": {
       "@type": "Person",
@@ -164,6 +185,7 @@
       </a>
 
       <nav id="primary-nav" aria-label="اصلی" class="hidden md:flex items-center gap-1 text-sm">
+        <a href="#showcase" class="nav-link no-underline">تصاویر برنامه</a>
         <a href="#audio-engine" class="nav-link no-underline">موتور صدا</a>
         <a href="#features" class="nav-link no-underline">امکانات</a>
         <a href="#privacy" class="nav-link no-underline">حریم خصوصی</a>
@@ -206,6 +228,7 @@
     <!-- Mobile Navigation Panel -->
     <div id="mobile-menu" hidden class="md:hidden mt-2 glass-card p-3">
       <nav aria-label="منوی موبایل" class="flex flex-col gap-1 text-sm">
+        <a href="#showcase" class="nav-link no-underline">تصاویر برنامه</a>
         <a href="#audio-engine" class="nav-link no-underline">موتور صدا و DSP</a>
         <a href="#features" class="nav-link no-underline">امکانات کلیدی</a>
         <a href="#privacy" class="nav-link no-underline">سیاست حریم خصوصی</a>
@@ -261,7 +284,7 @@
 
         <!-- Interactive Glassmorphic Player & Visualizer Mockup -->
         <div class="lg:col-span-6">
-          <div id="hero-player" class="glass-card p-5 sm:p-7 space-y-5">
+          <div id="hero-player" data-audio-base="assets/audio/" class="glass-card p-5 sm:p-7 space-y-5">
             <!-- Top Status Bar -->
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
@@ -291,7 +314,7 @@
             <!-- Live FFT Canvas -->
             <div class="surface-well p-3.5 sm:p-4">
               <div class="flex items-center justify-between text-[11px] text-[var(--text-muted)] mb-2">
-                <span>ویژوالایزر زنده <span lang="en">FFT</span></span>
+                <span>ویژوالایزر زنده <span lang="en">FFT</span> · پخش صوتی واقعی</span>
                 <span dir="ltr">20Hz — 20kHz</span>
               </div>
               <canvas id="fft-canvas" class="w-full h-28 sm:h-32 block rounded-xl" aria-label="پیش‌نمایش گرافیکی طیف فرکانس صدا"></canvas>
@@ -336,25 +359,25 @@
             <div class="space-y-3">
               <div class="space-y-1.5">
                 <label for="player-scrubber" class="sr-only">نوار زمان پخش</label>
-                <input id="player-scrubber" type="range" min="0" max="248" value="68" class="navara-range" dir="ltr">
+                <input id="player-scrubber" type="range" min="0" max="32" value="0" step="0.1" class="navara-range" dir="ltr">
                 <div class="flex justify-between text-[11px] font-medium text-[var(--text-muted)] tabular-nums" dir="ltr">
-                  <span id="player-current-time">1:08</span>
-                  <span id="player-duration">4:08</span>
+                  <span id="player-current-time">0:00</span>
+                  <span id="player-duration">0:32</span>
                 </div>
               </div>
 
-              <div class="flex items-center justify-center gap-4">
+              <div class="flex items-center justify-center gap-3.5">
                 <button id="prev-track-btn" type="button" class="icon-btn" aria-label="قطعه قبلی">
                   <svg class="w-4 h-4 rtl:rotate-180" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
                   </svg>
                 </button>
 
-                <button id="player-play-btn" type="button" class="btn-primary !min-h-[48px] !w-12 !h-12 !p-0" aria-label="توقف پیش‌نمایش پخش‌کننده">
-                  <svg data-icon-play class="hidden w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <button id="player-play-btn" type="button" class="btn-primary !min-h-[48px] !w-12 !h-12 !p-0" aria-label="پخش موسیقی نمونه">
+                  <svg data-icon-play class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M8 5v14l11-7z"/>
                   </svg>
-                  <svg data-icon-pause class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <svg data-icon-pause class="hidden w-5 h-5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
                   </svg>
                 </button>
@@ -364,10 +387,102 @@
                     <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
                   </svg>
                 </button>
+
+                <button id="player-mute-btn" type="button" class="icon-btn" aria-label="قطع صدا">
+                  <svg data-icon-sound-on class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  </svg>
+                  <svg data-icon-sound-off class="hidden w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <line x1="23" y1="9" x2="17" y2="15"/>
+                    <line x1="17" y1="9" x2="23" y2="15"/>
+                  </svg>
+                </button>
               </div>
+              <p class="text-center text-[11px] text-[var(--text-muted)]">پخش زنده صوتی (موسیقی آرامش‌بخش بدون کپی‌رایت) + اکولایزر ۱۰ بانده واقعی</p>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Metrics / Trust Strip -->
+    <section class="mx-auto max-w-6xl px-4 sm:px-6 pb-8" aria-label="آمار کلیدی نوارا">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5" data-reveal>
+        <div class="stat-card text-center space-y-1">
+          <p class="text-2xl sm:text-3xl font-extrabold text-emerald-gradient" dir="ltr">32-bit</p>
+          <p class="text-xs sm:text-sm font-medium text-[var(--text-secondary)]">پردازش صوتی Float DSP</p>
+        </div>
+        <div class="stat-card text-center space-y-1">
+          <p class="text-2xl sm:text-3xl font-extrabold text-emerald-gradient" dir="ltr">60 FPS</p>
+          <p class="text-xs sm:text-sm font-medium text-[var(--text-secondary)]">ویژوالایزر زنده FFT</p>
+        </div>
+        <div class="stat-card text-center space-y-1">
+          <p class="text-2xl sm:text-3xl font-extrabold text-emerald-gradient" dir="ltr">13+</p>
+          <p class="text-xs sm:text-sm font-medium text-[var(--text-secondary)]">پروفایل آماده AutoEQ هدفون</p>
+        </div>
+        <div class="stat-card text-center space-y-1">
+          <p class="text-2xl sm:text-3xl font-extrabold text-emerald-gradient" dir="ltr">0 KB</p>
+          <p class="text-xs sm:text-sm font-medium text-[var(--text-secondary)]">جمع‌آوری داده و ردیابی</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Store-Style App Showcase Gallery -->
+    <section id="showcase" class="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6" data-reveal>
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full chip-emerald text-xs font-bold">
+            <span class="bazaar-icon" aria-hidden="true"></span>
+            <span>نمایی از درون برنامه</span>
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold">تصاویر معرفی نوارا</h2>
+          <p class="text-sm sm:text-base text-[var(--text-secondary)]">
+            برای مشاهده در اندازه واقعی، روی هر تصویر بزنید.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="showcase-prev" type="button" class="icon-btn" aria-label="تصویر قبلی">
+            <svg class="w-4 h-4 rtl:rotate-180" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button id="showcase-next" type="button" class="icon-btn" aria-label="تصویر بعدی">
+            <svg class="w-4 h-4 rtl:rotate-180" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="showcase-track" class="showcase-track" data-reveal>
+        <button type="button" class="showcase-card" data-full-src="assets/showcase/fa/01-now-playing.webp" data-caption="تجربه پخش مدرن با طراحی شیشه‌ای و نوار موج زنده" aria-label="بزرگ‌نمایی تصویر صفحه پخش مدرن نوارا">
+          <img src="assets/showcase/fa/01-now-playing.webp" alt="تصویر صفحه پخش موسیقی مدرن نوارا با طراحی شیشه‌ای و نوار موج زنده" width="900" height="1500" loading="lazy" decoding="async">
+          <span class="showcase-zoom-badge" aria-hidden="true"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        </button>
+
+        <button type="button" class="showcase-card" data-full-src="assets/showcase/fa/02-equalizer-dsp.webp" data-caption="اکولایزر ۱۰ بانده با منحنی استودیویی و پردازش ۳۲ بیت DSP" aria-label="بزرگ‌نمایی تصویر اکولایزر ۱۰ بانده نوارا">
+          <img src="assets/showcase/fa/02-equalizer-dsp.webp" alt="اکولایزر ۱۰ بانده پارامتریک و موتور صوتی ۳۲ بیت Float DSP در نوارا" width="900" height="1500" loading="lazy" decoding="async">
+          <span class="showcase-zoom-badge" aria-hidden="true"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        </button>
+
+        <button type="button" class="showcase-card" data-full-src="assets/showcase/fa/03-fft-visualizer.webp" data-caption="ویژوالایزر زنده FFT با نرخ ۶۰ فریم و حالت‌های متنوع" aria-label="بزرگ‌نمایی تصویر ویژوالایزر زنده FFT نوارا">
+          <img src="assets/showcase/fa/03-fft-visualizer.webp" alt="ویژوالایزر زنده طیف فرکانس FFT با نرخ ۶۰ فریم در نوارا" width="900" height="1500" loading="lazy" decoding="async">
+          <span class="showcase-zoom-badge" aria-hidden="true"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        </button>
+
+        <button type="button" class="showcase-card" data-full-src="assets/showcase/fa/04-headphone-autoeq.webp" data-caption="پروفایل‌های آماده AutoEQ برای کالیبراسیون دقیق هدفون" aria-label="بزرگ‌نمایی تصویر پروفایل‌های AutoEQ هدفون نوارا">
+          <img src="assets/showcase/fa/04-headphone-autoeq.webp" alt="فهرست پروفایل‌های کالیبراسیون هدفون AutoEQ در پخش‌کننده نوارا" width="900" height="1500" loading="lazy" decoding="async">
+          <span class="showcase-zoom-badge" aria-hidden="true"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        </button>
+
+        <button type="button" class="showcase-card" data-full-src="assets/showcase/fa/05-synced-lyrics.webp" data-caption="نمایش کارائوکه متن هماهنگ LRC و LRCLIB" aria-label="بزرگ‌نمایی تصویر متن آهنگ هماهنگ نوارا">
+          <img src="assets/showcase/fa/05-synced-lyrics.webp" alt="صفحه متن آهنگ هماهنگ LRC و LRCLIB با افکت کارائوکه در نوارا" width="900" height="1500" loading="lazy" decoding="async">
+          <span class="showcase-zoom-badge" aria-hidden="true"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        </button>
+
+        <button type="button" class="showcase-card" data-full-src="assets/showcase/fa/06-standby-mode.webp" data-caption="صفحه آماده به‌کار کنار تخت با ساعت و دیسک وینیل" aria-label="بزرگ‌نمایی تصویر حالت شب کنار تخت نوارا">
+          <img src="assets/showcase/fa/06-standby-mode.webp" alt="حالت شب کنار تخت و صفحه وینیل پخش‌کننده موسیقی نوارا" width="900" height="1500" loading="lazy" decoding="async">
+          <span class="showcase-zoom-badge" aria-hidden="true"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+        </button>
       </div>
     </section>
 
@@ -674,6 +789,29 @@
     </section>
   </main>
 
+  <dialog id="showcase-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-title">
+    <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-[var(--glass-border)]">
+      <div class="min-w-0">
+        <p id="lightbox-title" class="text-xs sm:text-sm font-bold truncate"></p>
+        <p id="lightbox-counter" class="text-[11px] text-[var(--text-muted)] tabular-nums" dir="ltr">1 / 6</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="lightbox-prev" type="button" class="icon-btn !min-w-[34px] !min-h-[34px]" aria-label="تصویر قبلی">
+          <svg class="w-4 h-4 rtl:rotate-180" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button id="lightbox-next" type="button" class="icon-btn !min-w-[34px] !min-h-[34px]" aria-label="تصویر بعدی">
+          <svg class="w-4 h-4 rtl:rotate-180" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button id="lightbox-close" type="button" class="icon-btn !min-w-[34px] !min-h-[34px]" aria-label="بستن تصویر">
+          <svg class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="lightbox-img-wrap">
+      <img id="lightbox-img" src="assets/showcase/fa/01-now-playing.webp" alt="">
+    </div>
+  </dialog>
+
   <div id="copy-email-status" aria-live="polite" class="toast-pill" role="status"></div>
 
   <button id="back-to-top" type="button" class="back-to-top" aria-label="بازگشت به بالای صفحه">
@@ -689,6 +827,7 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-5 text-xs sm:text-sm">
+        <a href="#showcase" class="hover:text-[var(--accent-primary)] no-underline">تصاویر برنامه</a>
         <a href="#features" class="hover:text-[var(--accent-primary)] no-underline">امکانات</a>
         <a href="#privacy" class="hover:text-[var(--accent-primary)] no-underline">حریم خصوصی</a>
         <a href="#faq" class="hover:text-[var(--accent-primary)] no-underline">سؤالات متداول</a>
